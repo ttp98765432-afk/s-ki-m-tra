@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Lịch Sử 1 Master — Ôn Tập, Luyện Thi & Trợ Lý AI Văn Minh Cổ Đại</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --bg-grad: radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.12), transparent 36%),
+                 radial-gradient(circle at 88% 12%, rgba(79, 70, 229, 0.12), transparent 38%),
+                 radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.10), transparent 40%);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-2: #7c3aed;
+      --gold: #d97706;
+      --success: #059669;
+      --danger: #dc2626;
+      --shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #090d16;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(217, 119, 6, 0.16), transparent 38%),
+                 radial-gradient(circle at 85% 15%, rgba(99, 102, 241, 0.18), transparent 40%),
+                 radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.12), transparent 42%);
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #283548;
+      --primary: #6366f1;
+      --primary-2: #a855f7;
+      --gold: #f59e0b;
+      --success: #10b981;
+      --danger: #f87171;
+      --shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.6;
+      touch-action: pan-y;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    body.dark .topbar {
+      background: rgba(17, 24, 39, 0.88);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #dc2626, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      touch-action: pan-x;
+      padding: 4px 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.32);
+    }
+    .nav-btn.locked {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & Cards */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 42%, #7c2d12 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -12px rgba(30, 27, 75, 0.45);
+      margin-bottom: 24px;
+    }
+    .hero::after {
+      content: "🏛️ ⚱️ ☸️ 🐉 🏺";
+      position: absolute;
+      right: 22px;
+      bottom: 14px;
+      font-size: 2.2rem;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      line-height: 1.22;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 720px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.3);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 0.83rem; border-radius: 10px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    /* Civilization Colored Cards */
+    .civ-card {
+      border-radius: 18px;
+      padding: 18px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .civ-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0,0,0,0.2); }
+    .civ-egypt { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .civ-meso { background: linear-gradient(135deg, #0369a1, #06b6d4); }
+    .civ-india { background: linear-gradient(135deg, #c2410c, #db2777); }
+    .civ-china { background: linear-gradient(135deg, #b91c1c, #059669); }
+    .civ-greece { background: linear-gradient(135deg, #3730a3, #7c3aed); }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-egypt { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+    .pill-meso { background: rgba(14, 165, 233, 0.16); color: #0369a1; }
+    .pill-india { background: rgba(219, 39, 119, 0.15); color: #be185d; }
+    .pill-china { background: rgba(220, 38, 38, 0.15); color: #b91c1c; }
+    .pill-greece { background: rgba(99, 102, 241, 0.16); color: #4338ca; }
+    body.dark .pill-egypt { color: #fbbf24; }
+    body.dark .pill-meso { color: #38bdf8; }
+    body.dark .pill-india { color: #f472b6; }
+    body.dark .pill-china { color: #f87171; }
+    body.dark .pill-greece { color: #a5b4fc; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; touch-action: pan-x; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Study & Question Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .input, select, textarea {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.93rem;
+      font-family: inherit;
+    }
+    .input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .q-card.civ-border-egypt { border-left-color: #f59e0b; }
+    .q-card.civ-border-meso { border-left-color: #0ea5e9; }
+    .q-card.civ-border-india { border-left-color: #db2777; }
+    .q-card.civ-border-china { border-left-color: #dc2626; }
+    .q-card.civ-border-greece { border-left-color: #6366f1; }
+
+    .opt-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.selected {
+      border-color: var(--primary);
+      background: rgba(79, 70, 229, 0.12);
+      font-weight: 700;
+    }
+    .opt-btn.correct {
+      border-color: var(--success);
+      background: rgba(5, 150, 105, 0.15);
+      color: var(--success);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(220, 38, 38, 0.14);
+      color: var(--danger);
+      font-weight: 700;
+    }
+    .explain-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.91rem;
+    }
+
+    /* Exam Sticky HUD */
+    .exam-hud {
+      position: sticky;
+      top: 64px;
+      z-index: 800;
+      background: linear-gradient(135deg, #991b1b, #1e1b4b);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(153, 27, 27, 0.35);
+    }
+    .timer-pill {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* AI Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .msg {
+      padding: 13px 16px;
+      border-radius: 16px;
+      max-width: 88%;
+      font-size: 0.94rem;
+      white-space: pre-line;
+    }
+    .msg-ai {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+    }
+    .msg-user {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    /* Progress Ring */
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .account-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .account-pill.logged-in {
+      background: rgba(79, 70, 229, 0.12);
+      border-color: rgba(79, 70, 229, 0.35);
+      color: var(--primary);
+    }
+    .cloud-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .cloud-online {
+      background: rgba(5, 150, 105, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.35);
+    }
+    .cloud-local {
+      background: rgba(217, 119, 6, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .form-group .input {
+      width: 100%;
+    }
+    .student-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP NAVIGATION -->
+  <body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brand-home">
+        <div class="brand-badge">🏛️</div>
+        <div>
+          <div>Lịch Sử 1 Master</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">Văn Minh Cổ Đại • Ôn Tập &amp; Luyện Thi</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" id="main-nav">
+        <button class="nav-btn active" data-tab="home">🏠 Trang Chủ</button>
+        <button class="nav-btn" data-tab="study">📚 Học Kiến Thức</button>
+        <button class="nav-btn" data-tab="practice">✍️ Làm Thử Tự Chọn</button>
+        <button class="nav-btn" data-tab="exam">🛡️ Phòng Thi &amp; Bảng Vàng</button>
+        <button class="nav-btn" data-tab="ai">🤖 Trợ Lý Sử Gia AI</button>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="account-pill" id="topbar-account-btn" title="Đăng nhập Gmail, Mã sinh viên và Lớp">👤 Đăng nhập Sinh viên</button>
+        <button class="theme-btn" id="theme-toggle">🌙 Tối Huyền Bí</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. TRANG CHỦ ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <span class="hero-tag">✨ HỆ THỐNG ÔN TẬP GIỮA KỲ LỊCH SỬ 1</span>
+        <h1>Chào mừng bạn đến với Hành Trình Khám Phá Văn Minh Cổ Đại!</h1>
+        <p>
+          Nền tảng tích hợp trọn vẹn <strong>127 câu trắc nghiệm chuẩn đề cương</strong> kèm lời giải thích bản chất <strong>"Vì sao chọn đáp án đó?"</strong>, 18 câu trả lời ngắn, 2 chuyên đề tự luận chuyên sâu, phòng thi giám sát chống thoát màn hình và Bảng Vàng thi đua trực tuyến lưu trữ vĩnh viễn.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" data-goto="study">📚 Bắt Đầu Học Kiến Thức</button>
+          <button class="btn btn-primary" data-goto="practice">✍️ Tạo Đề Làm Thử Tự Chọn</button>
+          <button class="btn btn-glass" data-goto="exam">🛡️ Vào Phòng Thi &amp; Bảng Vàng</button>
+        </div>
+      </div>
+
+      <!-- Tiến độ & Danh hiệu -->
+      <div class="grid-4">
+        <div class="card ring-wrap">
+          <svg width="68" height="68" viewBox="0 0 68 68">
+            <circle cx="34" cy="34" r="28" fill="none" stroke="var(--surface-2)" stroke-width="7"/>
+            <circle id="progress-ring" cx="34" cy="34" r="28" fill="none" stroke="var(--primary)" stroke-width="7"
+                    stroke-dasharray="175.9" stroke-dashoffset="175.9" stroke-linecap="round" transform="rotate(-90 34 34)"/>
+            <text id="progress-pct" x="34" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">0%</text>
+          </svg>
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">TIẾN ĐỘ ÔN TẬP</div>
+            <div id="stat-mastered" style="font-size:1.25rem;font-weight:800;">0 / 127 câu</div>
+            <div id="stat-rank" style="font-size:0.82rem;color:var(--gold);font-weight:700;">🌱 Tân Binh Sử Học</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">KHO DỮ LIỆU ĐỀ CƯƠNG</div>
+          <div style="font-size:1.3rem;font-weight:800;margin:4px 0;">127 TN • 18 Ngắn • 2 Tự Luận</div>
+          <div style="font-size:0.83rem;color:var(--success);font-weight:600;">✔ 100% bám sát đề cương gốc</div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">ĐIỂM CAO NHẤT BẢNG VÀNG</div>
+          <div id="stat-best-score" style="font-size:1.35rem;font-weight:800;margin:4px 0;">Chưa có bài</div>
+          <div id="stat-attempts" style="font-size:0.83rem;color:var(--text-muted);">0 lượt ghi danh vĩnh viễn</div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:0.8rem;color:var(--text-muted);font-weight:700;">CÂU CẦN ÔN LẠI (TỪNG SAI)</div>
+          <div id="stat-wrong-count" style="font-size:1.35rem;font-weight:800;margin:4px 0;color:var(--danger);">0 câu</div>
+          <button class="btn btn-outline btn-sm" id="btn-home-review-wrong">🎯 Luyện ngay câu sai</button>
+        </div>
+      </div>
+
+      <!-- 5 Nền Văn Minh -->
+      <h2 style="margin:0 0 12px;font-size:1.25rem;">🌍 Khám Phá Nhanh Theo 5 Nền Văn Minh Cổ Đại</h2>
+      <div class="grid-5">
+        <div class="civ-card civ-egypt" data-civ-jump="egypt">
+          <div style="font-size:1.6rem;">🏺</div>
+          <div style="font-weight:800;font-size:1.05rem;margin:4px 0;">Ai Cập Cổ Đại</div>
+          <div style="font-size:0.83rem;opacity:0.92;">Sông Nile • Pharaoh • Kim tự tháp • Ướp xác</div>
+        </div>
+        <div class="civ-card civ-meso" data-civ-jump="meso">
+          <div style="font-size:1.6rem;">🏛️</div>
+          <div style="font-weight:800;font-size:1.05rem;margin:4px 0;">Lưỡng Hà Cổ Đại</div>
+          <div style="font-size:0.83rem;opacity:0.92;">Tigris–Euphrates • Chữ hình nêm • Luật Hammurabi</div>
+        </div>
+        <div class="civ-card civ-india" data-civ-jump="india">
+          <div style="font-size:1.6rem;">☸️</div>
+          <div style="font-weight:800;font-size:1.05rem;margin:4px 0;">Ấn Độ Cổ Đại</div>
+          <div style="font-size:0.83rem;opacity:0.92;">Harappa • Đẳng cấp Varna • Phật giáo &amp; Ấn giáo</div>
+        </div>
+        <div class="civ-card civ-china" data-civ-jump="china">
+          <div style="font-size:1.6rem;">🐉</div>
+          <div style="font-weight:800;font-size:1.05rem;margin:4px 0;">Trung Quốc Cổ Đại</div>
+          <div style="font-size:0.83rem;opacity:0.92;">Hoàng Hà • Giáp cốt văn • Nho – Đạo • Tứ đại phát minh</div>
+        </div>
+        <div class="civ-card civ-greece" data-civ-jump="greece">
+          <div style="font-size:1.6rem;">⚔️</div>
+          <div style="font-weight:800;font-size:1.05rem;margin:4px 0;">Hy Lạp &amp; La Mã</div>
+          <div style="font-size:0.83rem;opacity:0.92;">Dân chủ Athen • Homer • Triết học • Olympic</div>
+        </div>
+      </div>
+
+      <!-- Bảng trục đối chiếu -->
+      <div class="card">
+        <h3 style="margin:0 0 10px;">🧭 Bảng Trục Ghi Nhớ Nhanh: "Sông → Chữ → Thể Chế/Luật → Tôn Giáo &amp; Thành Tựu"</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Văn Minh</th>
+                <th>Dòng Sông / Địa Hình</th>
+                <th>Chữ Viết Tiêu Biểu</th>
+                <th>Thể Chế / Luật Pháp</th>
+                <th>Tôn Giáo &amp; Thành Tựu Đỉnh Cao</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>🏺 Ai Cập</strong></td>
+                <td>Sông Nile (địa hình khép kín, sa mạc bao bọc)</td>
+                <td>Chữ Tượng hình trên giấy Papyrus</td>
+                <td>Quân chủ chuyên chế trung ương tập quyền (Pharaoh)</td>
+                <td>Đa thần (Ra, Osiris), Kim tự tháp Giza, kỹ thuật ướp xác, Dương lịch 365 ngày</td>
+              </tr>
+              <tr>
+                <td><strong>🏛️ Lưỡng Hà</strong></td>
+                <td>Tigris &amp; Euphrates (đồng bằng mở, giáp sa mạc Syria)</td>
+                <td>Chữ Hình nêm (Cuneiform) trên bảng đất sét</td>
+                <td>Thành bang Sumer → Đế chế Akkad, Bộ luật Hammurabi (282 điều)</td>
+                <td>Sử thi Gilgamesh, tháp đền Ziggurat, hệ đếm cơ số 60, Âm lịch, Vườn treo Babylon</td>
+              </tr>
+              <tr>
+                <td><strong>☸️ Ấn Độ</strong></td>
+                <td>Sông Ấn (Harappa) &amp; Sông Hằng</td>
+                <td>Chữ khắc trên ấn triện Harappa, chữ Phạn (Sanskrit)</td>
+                <td>Đô thị quy hoạch ô bàn cờ; Chế độ 4 đẳng cấp Varna</td>
+                <td>Kinh Veda, Bà La Môn / Hindu giáo, Phật giáo (Tứ diệu đế, Niết bàn), số 0</td>
+              </tr>
+              <tr>
+                <td><strong>🐉 Trung Quốc</strong></td>
+                <td>Sông Hoàng Hà &amp; Trường Giang</td>
+                <td>Giáp cốt văn (mai rùa, xương thú) → Kim văn → Chữ Lệ</td>
+                <td>Tam đại Hạ – Thương – Chu, quân chủ chuyên chế</td>
+                <td>Nho gia (Khổng Tử, Mạnh Tử), Đạo gia (Lão Tử), Tứ đại phát minh, Vạn Lý Trường Thành</td>
+              </tr>
+              <tr>
+                <td><strong>⚔️ Hy Lạp – La Mã</strong></td>
+                <td>Bán đảo Balkan, biển Aegean &amp; bán đảo Italia</td>
+                <td>Bảng chữ cái 24 ký tự (tiếp thu từ Phoenicia)</td>
+                <td>Dân chủ chủ nô (Athen), Độc tài quân sự (Sparta), Cộng hòa La Mã</td>
+                <td>Thần thoại Olympus, sử thi Homer, đền Parthenon, triết học Aristotle, Đại hội Olympic</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HỌC KIẾN THỨC ==================== -->
+    <section id="view-study" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">📚 Kho Học Kiến Thức &amp; Giải Đáp Bản Chất</h2>
+            <div style="font-size:0.88rem;color:var(--text-muted);">Mỗi câu hỏi đều giữ nguyên nội dung đề cương kèm giải thích <strong>"Vì sao chọn đáp án đó?"</strong>.</div>
+          </div>
+          <div class="sub-tabs" style="margin:0;">
+            <button class="sub-tab active" data-study-part="mcq">1. Trắc Nghiệm (127)</button>
+            <button class="sub-tab" data-study-part="short">2. Trả Lời Ngắn (18)</button>
+            <button class="sub-tab" data-study-part="essay">3. Tự Luận Dài (2)</button>
+          </div>
+        </div>
+
+        <!-- Study MCQ Controls -->
+        <div id="study-mcq-controls" class="filter-bar">
+          <select id="study-civ-filter">
+            <option value="all">🌍 Tất cả 5 nền văn minh</option>
+            <option value="egypt">🏺 Ai Cập cổ đại</option>
+            <option value="meso">🏛️ Lưỡng Hà cổ đại</option>
+            <option value="india">☸️ Ấn Độ cổ đại</option>
+            <option value="china">🐉 Trung Quốc cổ đại</option>
+            <option value="greece">⚔️ Hy Lạp &amp; La Mã</option>
+          </select>
+
+          <select id="study-mode-select">
+            <option value="reveal">📖 Chế độ: Học Hiểu Sâu (Hiện sẵn đáp án &amp; giải thích)</option>
+            <option value="quiz">🧠 Chế độ: Tự Kiểm Tra Từng Câu (Bấm chọn mới hiện)</option>
+          </select>
+
+          <input type="text" id="study-search" class="input" placeholder="🔍 Tìm từ khóa (vd: Hammurabi, Giáp cốt, Athen...)" style="flex:1;min-width:210px;" />
+
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="study-only-wrong" /> Chỉ câu từng sai
+          </label>
+        </div>
+      </div>
+
+      <div id="study-list-container"></div>
+    </section>
+
+    <!-- ==================== 3. LÀM THỬ TỰ CHỌN ==================== -->
+    <section id="view-practice" class="view">
+      <div id="practice-setup" class="card">
+        <h2 style="margin:0 0 6px;">✍️ Thiết Lập Đề Làm Thử Tự Chọn</h2>
+        <p style="margin:0 0 14px;color:var(--text-muted);font-size:0.92rem;">
+          Yêu cầu đăng nhập <strong>Gmail + Họ tên + Mã sinh viên + Lớp</strong> trước khi làm bài để đồng bộ điểm số lên Bảng Vàng chung của toàn khóa.
+        </p>
+
+        <div class="student-banner" id="prac-student-banner"></div>
+
+        <div class="grid-4">
+          <div>
+            <label style="font-weight:700;font-size:0.86rem;display:block;margin-bottom:6px;">Số câu Trắc nghiệm (0 – 127)</label>
+            <input type="number" id="prac-mcq-count" class="input" min="0" max="127" value="20" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.86rem;display:block;margin-bottom:6px;">Số câu Trả lời ngắn (0 – 18)</label>
+            <input type="number" id="prac-short-count" class="input" min="0" max="18" value="3" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.86rem;display:block;margin-bottom:6px;">Số câu Tự luận dài (0 – 2)</label>
+            <input type="number" id="prac-essay-count" class="input" min="0" max="2" value="1" style="width:100%;" />
+          </div>
+          <div>
+            <label style="font-weight:700;font-size:0.86rem;display:block;margin-bottom:6px;">Chuyên đề</label>
+            <select id="prac-civ" class="input" style="width:100%;">
+              <option value="all">Tổng hợp 5 nền văn minh</option>
+              <option value="egypt">Chuyên đề: Ai Cập</option>
+              <option value="meso">Chuyên đề: Lưỡng Hà</option>
+              <option value="india">Chuyên đề: Ấn Độ</option>
+              <option value="china">Chuyên đề: Trung Quốc</option>
+              <option value="greece">Chuyên đề: Hy Lạp &amp; La Mã</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <label style="font-weight:700;font-size:0.88rem;">Giới hạn thời gian:</label>
+          <select id="prac-time">
+            <option value="0">Không giới hạn thời gian</option>
+            <option value="15">15 phút</option>
+            <option value="30">30 phút</option>
+            <option value="45">45 phút</option>
+            <option value="60">60 phút</option>
+          </select>
+          <button class="btn btn-primary" id="btn-start-practice">🚀 Bắt Đầu Làm Thử</button>
+        </div>
+      </div>
+
+      <div id="practice-workspace" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== 4. PHÒNG THI NGHIÊM NGẶT & BẢNG XẾP HẠNG ==================== -->
+    <section id="view-exam" class="view">
+      <div id="exam-lobby">
+        <div class="card" style="border-left:6px solid var(--danger);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;">
+            <div style="max-width:650px;">
+              <span class="pill" style="background:rgba(220,38,38,0.15);color:var(--danger);margin-bottom:8px;">🛡️ CHẾ ĐỘ GIÁM SÁT TOÀN MÀN HÌNH</span>
+              <h2 style="margin:0 0 8px;">Phòng Thi Thử Giữa Kỳ Chuẩn Cấu Trúc (60 Phút)</h2>
+              <p style="margin:0 0 12px;color:var(--text-muted);font-size:0.93rem;">
+                Đề thi gồm <strong>40 câu Trắc nghiệm + 5 câu Trả lời ngắn + 1 câu Tự luận dài</strong>. Bắt buộc đăng nhập <strong>Gmail + Họ tên + MSSV + Lớp</strong> trước khi thi. Kết quả sau khi thi xong được đồng bộ tức thì lên <strong>Bảng Vàng Chung</strong> cho tất cả sinh viên cùng thi đua.
+              </p>
+            </div>
+            <div style="min-width:270px;flex:1;">
+              <div id="exam-account-box" style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:0.88rem;"></div>
+              <button class="btn btn-danger" id="btn-open-exam-rules" style="width:100%;justify-content:center;">🛡️ Xác Nhận Quy Chế &amp; Vào Thi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng xếp hạng chung: chỉ hiển thị điểm cao nhất của mỗi học sinh -->
+        <div class="card">
+          <div style="margin-bottom:14px;">
+            <h3 style="margin:0 0 5px;">🏆 Bảng Xếp Hạng Chung</h3>
+            <div id="lb-summary-text" style="font-size:0.86rem;color:var(--text-muted);">
+              Mỗi học sinh hiển thị một lần với điểm cao nhất • Xếp hạng từ cao xuống thấp.
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng</th>
+                  <th>Họ và Tên</th>
+                  <th>MSSV</th>
+                  <th>Lớp</th>
+                  <th>Điểm cao nhất</th>
+                </tr>
+              </thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+            <div id="exam-workspace" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== 5. TRỢ LÝ SỬ GIA AI ==================== -->
+    <section id="view-ai" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0;">🤖 Trợ Lý Sử Gia AI — Giải Đáp &amp; Mẹo Nhớ Lâu</h2>
+            <div style="font-size:0.87rem;color:var(--text-muted);">Hỏi bất kỳ khái niệm, sự kiện, nhân vật hoặc câu hỏi nào trong đề cương Lịch Sử 1.</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="password" id="gemini-api-key" class="input" placeholder="(Tùy chọn) Dán Gemini API Key..." style="width:230px;padding:7px 10px;font-size:0.82rem;" />
+            <button class="btn btn-outline btn-sm" id="btn-save-apikey">Lưu Key</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button class="btn btn-outline btn-sm ai-chip" data-q="So sánh sự khác nhau giữa văn minh Ai Cập và Lưỡng Hà?">⚖️ So sánh Ai Cập &amp; Lưỡng Hà</button>
+          <button class="btn btn-outline btn-sm ai-chip" data-q="Giải thích chế độ đẳng cấp Varna và sự khác biệt của Phật giáo?">☸️ Đẳng cấp Varna &amp; Phật giáo</button>
+          <button class="btn btn-outline btn-sm ai-chip" data-q="Tóm tắt Nho gia, Đạo gia và Tứ đại phát minh Trung Quốc?">🐉 Nho gia, Đạo gia &amp; Phát minh TQ</button>
+          <button class="btn btn-outline btn-sm ai-chip" data-q="Tại sao nói Hy Lạp cổ đại là cái nôi của nền dân chủ và khoa học phương Tây?">⚔️ Dân chủ &amp; Khoa học Hy Lạp</button>
+        </div>
+
+        <div id="ai-chat-box" class="chat-box">
+          <div class="msg msg-ai">
+            Xin chào! Tôi là <strong>Trợ Lý Sử Gia AI</strong> của hệ thống Lịch Sử 1 Master. Bạn có thể hỏi tôi bất kỳ câu hỏi nào về 5 nền văn minh cổ đại (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc, Hy Lạp – La Mã), cách phân biệt các câu dễ nhầm hoặc mẹo ghi nhớ nhanh tự luận!
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+          <input type="text" id="ai-input" class="input" placeholder="Nhập câu hỏi lịch sử của bạn tại đây..." style="flex:1;" />
+          <button class="btn btn-primary" id="btn-send-ai">Gửi Câu Hỏi ➤</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ĐĂNG NHẬP SINH VIÊN (BẮT BUỘC TRƯỚC KHI THI) -->
+  <div id="student-login-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="margin:0 0 6px;color:var(--primary);">🎓 Đăng Nhập Tài Khoản Sinh Viên</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin:0 0 14px;">
+        Nhập <strong>Gmail</strong>, <strong>Họ và tên</strong>, <strong>Mã sinh viên</strong> và <strong>Lớp</strong> để đồng bộ kết quả lên Bảng Vàng chung. Địa chỉ Gmail của bạn dùng để định danh tài khoản và <strong>không hiển thị công khai</strong> trên Bảng Vàng.
+      </p>
+
+      <div class="form-group">
+        <label for="login-gmail">Địa chỉ Gmail (@gmail.com) <span style="color:var(--danger);">*</span></label>
+        <input type="email" id="login-gmail" class="input" placeholder="sinhvien@gmail.com" autocomplete="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="login-fullname">Họ và Tên đầy đủ <span style="color:var(--danger);">*</span></label>
+        <input type="text" id="login-fullname" class="input" placeholder="Nguyễn Văn A" autocomplete="name" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label for="login-mssv">Mã Sinh Viên (MSSV) <span style="color:var(--danger);">*</span></label>
+          <input type="text" id="login-mssv" class="input" placeholder="VD: 22110456" />
+        </div>
+        <div class="form-group">
+          <label for="login-class">Lớp <span style="color:var(--danger);">*</span></label>
+          <input type="text" id="login-class" class="input" placeholder="VD: K28-LS1" />
+        </div>
+      </div>
+
+      <div id="login-error-msg" style="display:none;color:var(--danger);font-size:0.84rem;font-weight:700;margin-bottom:10px;"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px;">
+        <button class="btn btn-outline btn-sm" id="btn-logout-student" style="display:none;color:var(--danger);border-color:var(--danger);">Đăng xuất</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button class="btn btn-outline" id="btn-cancel-login">Đóng</button>
+          <button class="btn btn-primary" id="btn-save-login">✔ Xác Nhận &amp; Tiếp Tục</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN QUY CHẾ PHÒNG THI -->
+  <div id="exam-rules-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="margin:0 0 10px;color:var(--danger);">🛡️ Thông Báo Quy Chế Phòng Thi Nghiêm Ngặt</h3>
+      <p style="font-size:0.91rem;color:var(--text-muted);margin-bottom:12px;">
+        Thí sinh: <strong id="rules-student-summary"></strong><br/>
+        Trước khi hệ thống phát đề <strong>40 Trắc nghiệm + 5 Trả lời ngắn + 1 Tự luận dài (60 phút)</strong>, vui lòng đọc kỹ:
+      </p>
+      <ul style="font-size:0.9rem;padding-left:20px;margin-bottom:14px;">
+        <li>Hệ thống sẽ bật chế độ <strong>Toàn màn hình (Fullscreen)</strong> và khóa thanh điều hướng phía trên.</li>
+        <li>Không bấm <code>ESC</code>, không chuyển tab, không mở cửa sổ nổi/AI bên thứ 3 hoặc thu nhỏ màn hình.</li>
+        <li>Nếu phát hiện thoát màn hình hoặc mất tiêu điểm, hệ thống sẽ <strong>lập tức kết thúc bài thi, chấm điểm và ghi nhận Vi phạm</strong> lên Bảng Vàng chung.</li>
+      </ul>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;font-weight:700;margin-bottom:16px;cursor:pointer;">
+        <input type="checkbox" id="chk-agree-rules" style="margin-top:4px;" />
+        <span>Tôi đã hiểu rõ quy chế và cam kết không thoát màn hình trong suốt quá trình làm bài thi.</span>
+      </label>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" id="btn-cancel-rules">Hủy bỏ</button>
+        <button class="btn btn-danger" id="btn-confirm-start-exam">🚀 Bắt Đầu Tính Giờ Thi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA PAYLOAD -->
+  <script id="ls1-data" type="application/json">{"mcqs":[["1","meso","Vào thiên niên kỷ thứ 7 TCN, người Sumer đã viết nên sử thi ca ngợi vị vua thành bang. Ông là ai?",["Utnapishtim","Gilgamesh","Sargon","Nabuchodonsor"],1,"Sử thi Gilgamesh là bộ sử thi cổ xưa nhất của nhân loại do người Sumer sáng tác, ca ngợi vị vua anh hùng Gilgamesh của thành bang Uruk đi tìm bí quyết trường sinh."],["2","egypt","Các Pharaoh của Ai Cập xây dựng các Kim Tự Tháp nhằm mục đích gì?",["Bảo quản xác của mình","Tưởng niệm sự vĩ đại của mình","Lưu giữ thông tin của mình","Cả 3 đều đúng"],1,"Theo đáp án chuẩn trong đề cương (*B): Kim Tự Tháp là biểu tượng quyền uy tối thượng nhằm tưởng niệm sự vĩ đại bất tử của Pharaoh."],["3","egypt","Đâu là Đại Kim tự tháp của Ai Cập cổ đại?",["Khephren","Djeser","Menkaure","Kheops"],3,"Đại Kim tự tháp Kheops (Khufu) ở quần thể Giza là kim tự tháp lớn nhất Ai Cập và là kỳ quan duy nhất của thế giới cổ đại còn tồn tại."],["4","greece","Theo lịch sử Hy Lạp, Alexander Đại đế thuộc thành bang nào?",["Athen","Sparta","Macedonia","Ithica"],2,"Alexander Đại đế là vị vua kiệt xuất của vương quốc Macedonia ở phía Bắc Hy Lạp, người đã thống nhất Hy Lạp và chinh phục đế chế Ba Tư."],["5","india","Những ngôi nhà và làng của người Aryan được xây dựng bằng chất liệu gì?",["Bằng gạch nung","Bằng đá","Bằng gỗ và rơm","Bằng lá cây"],2,"Khác với đô thị gạch nung thời Harappa, người Aryan thời kỳ đầu định cư trong các ngôi làng làm nhà bằng gỗ và rơm."],["6","india","Trong xã hội của người Aryan, đẳng cấp nào thuộc về chiến binh và quý tộc?",["Ksatrya","Vaisya","Brahmin","Sudra"],0,"Trong 4 đẳng cấp Varna: Brahmin là tăng lữ, Ksatrya là quý tộc – chiến binh, Vaisya là bình dân tự do, Sudra là người phục dịch."],["7","greece","Theo thần thoại Hy Lạp, vị thần nào đã sáng tạo ra con người và nền văn minh nhân loại?",["Thần Zeus","Thần Apollon","Thần Prometheus","Thần Athena"],2,"Thần Titan Prometheus đã nặn ra loài người từ đất sét và lấy trộm ngọn lửa của thần Zeus trao cho loài người, khai mở nền văn minh."],["8","greece","Chữ viết của người Hy Lạp ảnh hưởng chữ viết của dân tộc nào?",["Sumer","Phoenicia","Ba Tư","Pericles"],1,"Người Hy Lạp tiếp thu hệ thống chữ cái phụ âm của người Phoenicia và bổ sung thêm các nguyên âm để tạo thành bảng chữ cái hoàn chỉnh."],["9","egypt","Vị thần nào của Ai Cập có khả năng phán xét cuộc sống vĩnh hằng?",["Thần Ra","Thần Nut","Thần Osiris","Thần Ghep"],2,"Thần Osiris là vị thần cai quản cõi âm và sự tái sinh, người chủ trì nghi lễ cân trái tim để phán xét linh hồn người chết."],["10","egypt","Các Pharaoh xây dựng Kim Tự Tháp khi nào?",["Khi họ mới sinh ra vua cha xây dựng cho","Khi họ lên ngôi vua","Khi họ lập gia đình","Khi họ chết, con nối vị xây dựng"],1,"Do việc xây dựng Kim Tự Tháp kéo dài hàng chục năm nên ngay khi vừa lên ngôi vua, Pharaoh đã cho khởi công lăng mộ của mình."],["11","meso","Vị vua đầu tiên thống nhất được toàn bộ vùng Lưỡng Hà là ai?",["Sargon","Hammurabi","Nabopolaxa","Nabuchodonosor"],0,"Vua Sargon của xứ Akkad đã chinh phục các thành bang Sumer rời rạc, lần đầu tiên thống nhất toàn bộ vùng Lưỡng Hà."],["12","india","Niết bàn trong nghĩa nhà Phật là gì?",["Trạng thái thanh thản vĩnh hằng","Trạng thái siêu thoát","Trạng thái an nhiên","Trạng thái bình yên"],0,"Niết bàn là cảnh giới dập tắt mọi tham ái, phiền não và vòng luân hồi, đạt tới trạng thái thanh thản, giải thoát vĩnh hằng."],["13","india","Nền văn minh Harappa giai cấp thống trị xã hội là ai?",["Vị vua","Tầng lớp quý tộc","Tầng lớp tăng lữ","Cả 3 đều đúng"],1,"Theo đáp án chuẩn trong đề cương (*B): Tầng lớp quý tộc giàu có nắm quyền quản lý và điều hành xã hội văn minh Harappa."],["14","china","Ai được cho là thủy tổ của đê điều Trung Quốc?",["Tần Thủy Hoàng","Hạ Vũ","Thành Thang","Hoàng Đế"],1,"Vua Hạ Vũ (người sáng lập nhà Hạ) được tôn vinh là thủy tổ nghề trị thủy và đê điều nhờ công lao 13 năm chế ngự lũ sông Hoàng Hà."],["15","greece","Thành bang nào của Hy Lạp cổ đại đi đầu cho chế độ dân chủ chủ nô?",["Athen","Sparta","Troy","Macedonia"],0,"Athen là thành bang tiêu biểu nhất cho nền dân chủ chủ nô cổ đại với Đại hội công dân quyết định mọi vấn đề hệ trọng."],["16","india","Sự khác biệt cơ bản giữa Phật giáo và Bà La Môn giáo, khiến Phật giáo thu hút giới bình dân là gì?",["Quan niệm về các thần","Quan niệm về tu luyện","Quan niệm về hệ thống đẳng cấp","Cả 3 vấn đề"],2,"Phật giáo chủ trương bình đẳng giữa mọi chúng sinh, phản đối sự phân biệt đẳng cấp khắc nghiệt Varna của Bà La Môn giáo."],["17","india","Trong văn hóa Harappa, giai cấp thượng lưu thờ cúng nhân vật nào?",["Thần Mẹ","Vị thần có sừng","Vị thần bò","Cả 3 vị thần"],1,"Trên các con dấu cổ Harappa có hình tượng vị thần ngồi thiền có sừng (tiền thân thần Shiva), được tầng lớp thượng lưu tôn thờ."],["18","india","Nguyên nhân nào dẫn đến sự kết thúc của nền văn hóa Harappa?",["Những người lãnh đạo bất tài","Sự tấn công của người Aryan","Thiếu đất sinh sống","Muốn tìm vùng đất chăn thả gia súc"],1,"Vào khoảng giữa thiên niên kỷ II TCN, người Aryan từ Trung Á tràn vào Tây Bắc Ấn Độ, chinh phục và chấm dứt nền văn hóa Harappa."],["19","china","Quan điểm nào sau đây là của Mạnh Tử?",["Con người tính thiện","Người quân tử không nên quan tâm đến quyền lực","Con người thiên hướng lười biếng và ác","Bậc trượng phu là người can đảm"],0,"Mạnh Tử (đại biểu xuất sắc của Nho gia) đề xướng thuyết 'Tính thiện' — cho rằng bản tính con người sinh ra vốn lương thiện."],["20","china","Nguyên nhân nào dẫn đến sự ra đời các phương thức triết học của Trung Quốc?",["Rối loạn chính trị","Sự suy thoái nhà Chu","Cả 2 đều đúng","Cả 2 đều sai"],2,"Thời Xuân Thu – Chiến Quốc, nhà Chu suy thoái và chiến tranh rối loạn liên miên đã thúc đẩy sự ra đời của nhiều học thuyết triết học (Bách gia chư tử)."],["21","china","Tác phẩm nào sau đây của Tào Tuyết Cần?",["Hồng Lâu Mộng","Liêu Trai Chí Dị","Tây Du Ký","Thủy Hử"],0,"Hồng Lâu Mộng là tiểu thuyết kinh điển của nhà văn Tào Tuyết Cần thời nhà Thanh."],["22","china","Vào năm 1384 triều Thương dời kinh đô về vùng đất nào?",["Triều Ca","Bạc","Trường An","Ân Khư"],3,"Vua Bàn Canh nhà Thương dời kinh đô về vùng đất Ân (nay là di chỉ Ân Khư, Hà Nam), giúp vương triều ổn định và hưng thịnh."],["23","india","Thánh Kinh Veda của người Aryan phản ánh nội dung gì?",["Những bài thánh ca","Bài ca ca ngợi các thần","Nghi thức hiến tế","Cả 3 đều đúng"],3,"Kinh Veda bao gồm các bài thánh ca, lời tụng ca ngợi các vị thần thiên nhiên và các nghi thức tế tự cổ xưa của người Aryan."],["24","india","Trong tôn giáo Ấn Độ, đạo Bà La Môn về sau được gọi là gì?",["Hindu giáo","Sikh giáo","Phật giáo","Jaina giáo"],0,"Đạo Bà La Môn sau quá trình cải cách và dung hợp tín ngưỡng bản địa từ đầu Công nguyên được gọi là Hindu giáo (Ấn Độ giáo)."],["25","meso","Hệ thống số người Sumer dựa trên các đơn vị nào?",["5, 10 và 15","3, 7 và 9","12, 24 và 36","12, 60 và 360"],3,"Người Sumer phát minh hệ đếm lấy 60 làm cơ sở kết hợp 12 và 360, ngày nay vẫn dùng để chia giờ phút giây và 360 độ hình tròn."],["26","egypt","Các Kim Tự Tháp đầu tiên của Ai Cập được xây dựng dưới thời kỳ nào?",["Tảo vương quốc","Cổ vương quốc","Trung vương quốc","Tân vương quốc"],1,"Thời kỳ Cổ vương quốc được gọi là 'Thời đại Kim tự tháp' với các công trình tiêu biểu từ Kim tự tháp Djoser đến quần thể Giza."],["27","greece","Để phân biệt và nhận biết nô lệ của mình, các chủ nô Hy Lạp thường...",[],-1,"Tài liệu gốc ghi: “Câu thiếu đáp án — giữ nguyên”."],["28","egypt","Người Ai Cập cổ đại có nguồn gốc dân tộc nào?",["Người Tây Á","Người di cư từ châu Á tới","Thổ dân châu Phi","Người Semites"],2,"Cư dân Ai Cập cổ đại hình thành chủ yếu từ các bộ lạc thổ dân châu Phi sinh sống lâu đời dọc lưu vực sông Nile."],["29","meso","Lưỡng Hà (Mesopotamia) có nghĩa là gì?",["Hai con sông","Sông Tigris và Euphrates","Vùng đất giữa hai con sông","Vùng Tây Á"],2,"Mesopotamia trong tiếng Hy Lạp cổ nghĩa là 'Vùng đất nằm giữa hai con sông' (chỉ hai sông Tigris và Euphrates)."],["30","greece","Tôn giáo của Hy Lạp cổ đại thường hướng về vấn đề nào làm trung tâm?",["Con người","Thần linh","Vũ trụ","Tất cả các ý đều đúng"],0,"Văn hóa và tôn giáo Hy Lạp mang tính nhân văn sâu sắc, luôn lấy con người làm trung tâm và chuẩn mực của vẻ đẹp."],["31","india","Nền kinh tế chính thời kỳ Harappa và Mohenjo Daro là gì?",["Nông nghiệp","Chăn thả gia súc","Đánh bắt cá","Khai thác rừng"],0,"Nhờ đồng bằng phù sa sông Ấn màu mỡ, nông nghiệp trồng trọt là ngành kinh tế chủ đạo của cư dân Harappa và Mohenjo-Daro."],["32","india","Vị thần nào hỗ trợ cho người cầu xin được thành công trong công việc?",["Ganesha","Brahma","Laskmi","Shiva"],2,"Theo đáp án chuẩn trong đề cương (*C): Nữ thần Lakshmi là vị thần ban phát tài lộc, thịnh vượng và thành công trong công việc."],["33","china","Ai là người nhấn mạnh quan điểm vô vi?",["Khổng Tử","Tuân Tử","Lão Tử","Mạnh Tử"],2,"Lão Tử — người sáng lập Đạo gia — đề cao tư tưởng 'vô vi', sống thuận theo quy luật tự nhiên, không gượng ép."],["34","greece","Tổ chức nhà nước Hy Lạp theo mô hình nào?",["Cộng hòa dân chủ và Cộng hòa quý tộc","Đế chế và Cộng hòa quý tộc","Dân chủ chủ nô và độc tài quân sự","Dân chủ chủ nô và quân chủ lập hiến"],2,"Hai mô hình thành bang tiêu biểu của Hy Lạp cổ đại là Dân chủ chủ nô (Athen) và Độc tài/chuyên chế quân sự (Sparta)."],["35","india","Dòng sông nào nuôi dưỡng nền văn minh đầu tiên của Ấn Độ?",["Sông Hằng","Sông Ấn","Sông Nile","Sông Hoàng Hà"],1,"Nền văn minh đầu tiên của Ấn Độ ra đời trên lưu vực sông Ấn (Indus) vào khoảng thiên niên kỷ III TCN."],["36","greece","Nền văn minh nào là nền văn minh tối cổ của người Hy Lạp?",["Văn minh thời đại Homer","Văn minh Crete - Myxen","Văn minh Sumer","Văn minh Phoenicia"],1,"Văn minh Crete – Myxen (Mycenae) trên vùng biển Aegean là nền văn minh tối cổ mở đầu cho lịch sử Hy Lạp."],["37","egypt","Pharaoh trong tiếng Ai Cập có nghĩa là gì?",["Vị vua vĩ đại","Ngôi nhà vĩ đại","Vua của các vị vua","Vua của Thượng và Hạ Ai Cập"],1,"Pharaoh bắt nguồn từ 'Per-aa' trong tiếng Ai Cập cổ, nghĩa gốc là 'Ngôi nhà vĩ đại' (cung điện hoàng gia), sau dùng để chỉ nhà vua."],["38","egypt","Thời kỳ nào người Ai Cập thực hiện thờ cúng độc thần?",["Thời kỳ Tảo vương quốc","Thời kỳ Cổ vương quốc","Thời kỳ Trung vương quốc","Thời kỳ Tân vương quốc"],3,"Vào thời kỳ Tân vương quốc, Pharaoh Amenhotep IV (Akhenaten) thực hiện cải cách tôn giáo thờ độc thần Mặt Trời Aton."],["39","china","Ai là tác giả Hồng Lâu Mộng?",["Tào Tuyết Cần"],0,"Tào Tuyết Cần là tác giả của kiệt tác Hồng Lâu Mộng (còn Ngô Thừa Ân viết Tây Du Ký, La Quán Trung viết Tam Quốc Diễn Nghĩa, Thi Nại Am viết Thủy Hử)."],["40","china","Nền văn minh Trung Quốc bắt nguồn từ đâu?",["Sông Hoàng Hà","Sông Trường Giang","Cả hai","Sông Hoài"],0,"Nền văn minh Trung Quốc cổ đại khởi nguồn đầu tiên từ lưu vực sông Hoàng Hà ('cái nôi của văn minh Trung Hoa')."],["41","meso","Tộc người nào xây dựng nền văn minh đầu tiên ở Lưỡng Hà?",["Akkadian","Median","Sumerian","Assyrian"],2,"Người Sumer (Sumerian) là chủ nhân đầu tiên xây dựng các thành bang và nền văn minh cổ xưa nhất tại vùng Lưỡng Hà."],["42","china","Tác phẩm nào sau đây của Tào Tuyết Cần?",["Hồng Lâu Mộng"],0,"Tác phẩm tiêu biểu của Tào Tuyết Cần là Hồng Lâu Mộng."],["43","egypt","Người Ai Cập tin các Pharaoh có nguồn gốc từ đâu?",["Người Thổ dân","Người Do Thái","Thần linh","Người ngoài hành tinh"],2,"Người Ai Cập tin rằng Pharaoh là hiện thân của thần linh (thần Horus) trên trần thế với quyền lực tuyệt đối."],["44","china","Công trình nào được xây để ngăn chặn người du mục xâm lăng Trung Quốc?",["Vạn Lý Trường Thành","Tử Cấm Thành","Lăng mộ Tần Thủy Hoàng","Phượng Hoàng cổ trấn"],0,"Vạn Lý Trường Thành được xây dựng và nối liền từ thời Tần Thủy Hoàng để ngăn chặn các tộc người du mục phương Bắc."],["45","china","Chữ viết của nhà Thương được khắc trên chất liệu gì?",["Da thú","Thẻ tre","Mai rùa, xương thú","Vạc đồng"],2,"Chữ Giáp cốt thời nhà Thương được khắc bằng dao nhọn lên mai rùa và xương thú để bói toán và ghi chép."],["47","india","Ở Harappa, giai cấp thượng lưu thờ cúng nhân vật nào?",["Vị thần có sừng"],0,"Theo đáp án chuẩn trong đề cương (*B): Giai cấp thượng lưu Harappa thờ cúng vị thần ngồi thiền có sừng (tiền thân thần Shiva)."],["48","india","Vị thần nào được cho là hóa thân Vishnu trong cải cách Ấn giáo?",["Brama","Siva","Indra","Vishnu"],3,"Theo hệ thống câu hỏi trong đề cương (đối chiếu câu 78), đáp án được chọn là D. Vishnu (vị thần bảo hộ có nhiều hóa thân trong cải cách Ấn giáo)."],["49","meso","Nhận định đúng về chữ viết của Sumer:",["Phân chia tầng lớp","Thúc đẩy mậu dịch","Ghi chép dữ liệu","Tất cả đều đúng"],3,"Chữ viết Sumer ra đời giúp ghi chép dữ liệu đền miếu, thúc đẩy trao đổi mậu dịch và củng cố địa vị tầng lớp thư lại – tăng lữ."],["51","india","Trong văn hóa Harappa, giai cấp thượng lưu thờ…",["Thần Mẹ","Vị thần có sừng","Thần bò","Cả 3"],1,"Giai cấp thượng lưu trong văn hóa Harappa thờ cúng vị thần có sừng khắc trên các con dấu cổ."],["52","china","Ai là tác giả Hồng Lâu Mộng?",["Ngô Thừa Ân","Ngô Tử Kính","Thi Nại Am","Tào Tuyết Cần"],3,"Tào Tuyết Cần là tác giả bộ tiểu thuyết kinh điển Hồng Lâu Mộng."],["53","india","Người sáng lập ra vương triều Maurya là ai?",["Ashoka","Chandragupta","Kautilya","Arthashastra"],1,"Chandragupta Maurya là người sáng lập vương triều Maurya hùng mạnh vào năm 321 TCN."],["54","egypt","Kim tự tháp nào là Đại Kim tự tháp?",["Khephren","Menkaure","Djeser","Kheops"],3,"Đại Kim tự tháp là kim tự tháp Kheops tại quần thể Giza, Ai Cập."],["55","greece","Triết gia Hy Lạp nổi tiếng, thầy của Alexander Đại đế?",["Aristophanes","Socrates","Aristotle","Plato"],2,"Nhà bác học Aristotle là thầy dạy trực tiếp của Alexander Đại đế thời niên thiếu."],["56","india","Trong các bài tụng ca Vệ Đà, người Aryan được mô tả là…",["Thích âm nhạc","Thích nhảy múa","Thích đánh bạc","Tất cả đúng"],3,"Kinh Vệ Đà miêu tả người Aryan có đời sống sôi nổi: rất thích âm nhạc, ca múa, đua xe ngựa và đánh bạc (xúc xắc)."],["57","egypt","Theo lịch Ai Cập, 1 tuần có bao nhiêu ngày?",["7","10","12","15"],1,"Người Ai Cập chia 1 tháng 30 ngày thành 3 tuần, mỗi tuần có 10 ngày."],["58","greece","Nền văn minh tối cổ Hy Lạp?",["Homer","Crete–Myxen","Sumer","Phoenicia"],1,"Văn minh Crete–Myxen là nền văn minh tối cổ mở đầu lịch sử Hy Lạp."],["59","meso","Người Sumer viết sử thi kể về nạn hồng thủy và một người sống sót tên…",["Noah","Utnapishtim","Zeus","Moses"],1,"Trong sử thi Gilgamesh của người Sumer, nhân vật Utnapishtim đã đóng thuyền lớn cứu gia đình và muôn loài thoát khỏi đại hồng thủy."],["60","india","“Tứ diệu đế” gồm:",["Khổ – Tập – Diệt – Đạo","Khổ – Chánh – Diệt – Đạo","Khổ – Tập – Chân – Đạo","Khổ – Thiên – Diệt – Đạo"],0,"Tứ diệu đế (4 chân lý cao quý của Phật giáo) gồm: Khổ đế, Tập đế, Diệt đế và Đạo đế."],["61","meso","Người Lưỡng Hà tạo kiểu chữ gì?",["Cuneiform","Giáp cốt","Tượng hình","Đồ họa"],0,"Người Lưỡng Hà sáng tạo chữ hình nêm (Cuneiform) bằng cách dùng que sậy ấn lên đất sét mềm."],["62","china","Ai là người nhấn mạnh “vô vi” và tự vấn thay vì quyền lực?",["Khổng Tử","Tuân Tử","Lão Tử","Mạnh Tử"],2,"Lão Tử đề cao tư tưởng 'vô vi', sống thuận tự nhiên và tĩnh tâm tự vấn."],["63","india","Trong tôn giáo Aryan, bộ ba Brahma – Vishnu – Siva thuộc tôn giáo nào?",["Thiên chúa","Phật giáo","Do Thái","Bà la môn"],3,"Bộ ba thần tối cao Brahma (Sáng tạo), Vishnu (Bảo hộ) và Shiva (Hủy diệt) thuộc đạo Bà La Môn / Ấn Độ giáo."],["64","india","Chế độ varna của Ấn Độ cổ là gì?",["Phân chia tôn giáo","Phân chia đẳng cấp","Phân chia giới tính","Phân chia tuổi"],1,"Chế độ Varna là hệ thống phân chia xã hội Ấn Độ cổ đại thành 4 đẳng cấp cha truyền con nối."],["65","china","Tác giả các bài thơ Kinh Thi là ai?",["Khổng Tử","Lão Tử","Mạnh Tử","Không xác định"],3,"Kinh Thi là tuyển tập 305 bài thơ dân gian và quý tộc của nhiều tác giả khuyết danh (không xác định), sau được Khổng Tử sưu tầm san định."],["66","india","Trong tôn giáo của người Aryan, thần Indra là vị thần…",["Chiến thắng và sinh tồn","Chiến tranh và sinh tồn","Chiến tranh và sấm sét","Chiến thắng và sấm sét"],2,"Thần Indra là vị thần chiến tranh và sấm sét tối cao trong kinh Veda của người Aryan."],["67","meso","Lưỡng Hà (Mesopotamia) nghĩa là gì?",["Hai con sông","Tigris và Euphrates","Vùng đất giữa hai con sông","Tây Á"],2,"Lưỡng Hà (Mesopotamia) có nghĩa là vùng đất nằm giữa hai con sông Tigris và Euphrates."],["68","egypt","Các Pharaoh xây Kim Tự Tháp khi nào?",["Lúc mới sinh","Khi lên ngôi","Khi lập gia đình","Khi chết"],1,"Các Pharaoh khởi công xây dựng Kim Tự Tháp ngay khi vừa lên ngôi vua."],["69","india","Nhà ở của người Aryan làm bằng gì?",["Gạch nung","Đá","Gỗ và rơm","Lá cây"],2,"Nhà ở của người Aryan thời kỳ đầu được dựng bằng gỗ và rơm."],["70","meso","Người Sumer miêu tả vị vua cứu muôn loài là ai?",["Noah","Utnapishtim","Zeus","Moses"],1,"Utnapishtim là nhân vật trong sử thi Sumer đã đóng thuyền cứu muôn loài vượt qua trận đại hồng thủy."],["71","greece","Theo lịch sử Hy Lạp, Alexander Đại đế thuộc thành bang nào?",["Athen","Sparta","Macedonia","Ithica"],2,"Alexander Đại đế xuất thân từ vương quốc/thành bang Macedonia ở miền Bắc Hy Lạp."],["72","greece","Các thành bang Hy Lạp ban đầu do ai cai trị?",["Quý tộc – địa chủ","Tăng lữ","Thương nhân","Nông dân"],0,"Ở giai đoạn đầu hình thành thành bang, quyền cai trị nằm trong tay tầng lớp quý tộc – địa chủ."],["73","greece","Chữ viết của người Hy Lạp ảnh hưởng từ dân tộc nào?",["Sumer","Phoenicia","Ba Tư","Pericles"],1,"Chữ viết Hy Lạp được cải tiến trực tiếp từ bảng chữ cái của người Phoenicia."],["74","china","Tứ đại phát minh gồm:",["Giấy – Máy in – Thuốc súng – La bàn","Giấy – Máy in – Súng – La bàn","Giấy – Kim chỉ nam – Nghề in – Thuốc súng","Giấy – Kim chỉ nam – Nghề in – Súng"],2,"Tứ đại phát minh của Trung Quốc gồm: Kỹ thuật làm giấy, Kim chỉ nam (la bàn), Nghề in và Thuốc súng."],["75","greece","“Tưởng niệm” là đặc trưng kiến trúc Hy Lạp TK VIII TCN?",["Đúng"],0,"Theo đáp án chuẩn trong đề cương (*A): Đúng, tính tưởng niệm và hài hòa là đặc trưng tiêu biểu của kiến trúc Hy Lạp cổ đại."],["76","meso","Người Lưỡng Hà phát minh loại lịch nào?",["Nông lịch","Dương lịch","Âm lịch","Cả hai"],2,"Người Lưỡng Hà tính lịch dựa theo chu kỳ Mặt Trăng nên phát minh ra Âm lịch."],["77","egypt","Ai là người được cho là thống nhất Ai Cập đầu tiên?",["Narmer","Djeser","Kheops","Ramses I"],0,"Vua Narmer (Menes) là người đầu tiên thống nhất Thượng và Hạ Ai Cập vào khoảng năm 3100 TCN."],["78","india","Trong cải cách Ấn giáo, Đức Phật được xem là hóa thân của ai?",["Brahma","Siva","Indra","Vishnu"],3,"Trong Ấn Độ giáo cải cách, Đức Phật được xem là một trong 10 hóa thân (Avatar) của thần bảo hộ Vishnu."],["79","india","Nền văn minh Nam Á xuất hiện đầu tiên trên dòng sông nào?",["Hằng","Hoàng Hà","Mã","Ấn"],3,"Nền văn minh đầu tiên của khu vực Nam Á (Ấn Độ) hình thành trên lưu vực sông Ấn."],["80","egypt","Trong thuật ướp xác, bộ phận nào được giữ lại?",["Não","Tim","Gan","Phổi"],1,"Người Ai Cập giữ lại trái tim trong cơ thể vì tin rằng trái tim là nơi lưu giữ trí tuệ và linh hồn để thần Osiris phán xét."],["81","egypt","Tác phẩm biểu tượng quyền lực Pharaoh?",["Kheops","Luxor","Nhân sư Sphinx","Karnak"],2,"Tượng Nhân sư Sphinx (đầu người mình sư tử) là biểu tượng tối cao cho trí tuệ và sức mạnh quyền lực của Pharaoh."],["82","china","Chữ Giáp cốt là dạng chữ…",["Xuất hiện thời Thương và bị chết","Xuất hiện thời Thương và phát triển thành chữ Trung Quốc hiện nay","Xuất hiện thời Hạ rồi chết","Xuất hiện thời Chu rồi chết thời Tần"],1,"Chữ Giáp cốt xuất hiện thời nhà Thương và là cội nguồn phát triển liên tục thành chữ Hán (Trung Quốc) hiện nay."],["83","meso","Thời kỳ huy hoàng nhất của Lưỡng Hà?",["Ur III","Tân Babylon","Akkad","Cổ Babylon"],3,"Thời kỳ Cổ Babylon (đỉnh cao dưới triều vua Hammurabi) là giai đoạn phát triển huy hoàng nhất của Lưỡng Hà cổ đại."],["84","india","Hình tượng trung tâm của Harappa:",["Bò sừng dài","Rắn","Hồng hạc","Sư tử"],0,"Hình tượng con bò u sừng dài là biểu tượng trung tâm thường gặp trên các con dấu cổ của văn minh Harappa."],["85","egypt","Ngọn hải đăng Alexandria thuộc kỳ quan nào?",["Tượng Sphynx","Khephren","Ramses II","Hải đăng Alexandria"],3,"Hải đăng Alexandria ở Ai Cập là một trong 7 kỳ quan nổi tiếng của thế giới cổ đại."],["86","egypt","Mối quan tâm lớn nhất của văn minh Ai Cập?",["Toán học","Thiên văn","Kiến trúc","Tôn giáo"],3,"Tôn giáo và đời sống tâm linh sau cái chết là mối quan tâm trung tâm chi phối mọi mặt văn minh Ai Cập cổ đại."],["87","india","Trong văn hóa Harappa, ám ảnh chính là…",["Chiến đấu","Sinh sản","Kinh doanh","Lãnh thổ"],1,"Tín ngưỡng phồn thực (cầu mong sự sinh sản, sinh sôi nảy nở của con người và mùa màng) là mối quan tâm trung tâm trong văn hóa Harappa."],["88","china","Theo Nho gia, “Tam tòng” gồm:",["Vua–Tôi, Cha–Con, Chồng–Vợ","Vua–Tôi, Cha–Con, Anh–Em","Cha–Con, Chồng–Vợ, Anh–Em","Tất cả đều sai"],3,"Các phương án A, B, C đều nhầm sang 'Tam cương'; 'Tam tòng' của người phụ nữ là 'Tại gia tòng phụ, xuất giá tòng phu, phu tử tòng tử' nên chọn D."],["89","egypt","Thời kỳ người Ai Cập thờ độc thần?",["Tảo vương quốc","Cổ vương quốc","Trung vương quốc","Tân vương quốc"],3,"Cuộc cải cách thờ độc thần Mặt Trời Aton diễn ra vào thời kỳ Tân vương quốc Ai Cập."],["90","greece","Sự kiện nào diễn ra ở Hy Lạp 750–420 TCN?",["Thành lập Athens","Thành lập Sparta","Hy Lạp chinh phục Troy","Đại hội Olympic"],3,"Đại hội thể thao Olympic cổ đại được tổ chức định kỳ 4 năm một lần tại Hy Lạp trong giai đoạn này (bắt đầu từ 776 TCN)."],["91","meso","Người Sumer tạo ra các tháp thờ tự lớn gọi là gì?",["Ziggurat","Animism","Babylon","Babel"],0,"Ziggurat là kiểu đền tháp bậc thang đồ sộ bằng gạch nung đặc trưng của người Sumer ở Lưỡng Hà."],["92","meso","Chữ viết người Sumer ra đời nhằm mục đích gì?",["Ca ngợi các vua","Ghi chép đất đai","Ghi chép thương mại","Tất cả các ý trên"],3,"Chữ viết Sumer được sử dụng để ghi chép tài sản đất đai, giao dịch thương mại và ca ngợi công đức các vị vua/thần linh."],["93","india","Dòng sông nuôi dưỡng văn minh Ấn Độ đầu tiên?",["Sông Hằng","Sông Ấn","Sông Nile","Hoàng Hà"],1,"Lưu vực sông Ấn là nơi nuôi dưỡng nền văn minh đầu tiên của Ấn Độ cổ đại."],["94","meso","Người Lưỡng Hà phát minh lịch…",["Âm lịch"],0,"Người Lưỡng Hà phát minh ra Âm lịch dựa theo chu kỳ vận hành của Mặt Trăng."],["95","india","Đẳng cấp chiến binh của Aryan?",["Ksatrya","Vaisya","Brahmin","Sudra"],0,"Ksatrya là đẳng cấp quý tộc và chiến binh trong xã hội người Aryan."],["96","india","Sự kiện khiến Harappa sụp đổ?",["Lãnh đạo yếu kém","Người Aryan tấn công","Thiếu đất","Du cư"],1,"Cuộc xâm nhập và tấn công của các bộ lạc người Aryan từ Trung Á đã khiến văn minh Harappa sụp đổ."],["97","china","Nền văn minh Trung Quốc bắt nguồn từ…",["Sông Hoàng Hà","Sông Trường Giang","Cả hai","Sai"],0,"Văn minh Trung Quốc bắt nguồn đầu tiên từ lưu vực sông Hoàng Hà."],["98","egypt","Theo tôn giáo Ai Cập, các Pharaoh có nguồn gốc từ đâu?",["Thổ dân","Do Thái","Thần linh","Người ngoài hành tinh"],2,"Theo quan niệm tôn giáo Ai Cập, các Pharaoh có nguồn gốc từ thần linh và là hiện thân của thần trên mặt đất."],["99","china","Chữ Lệ ra đời thời nào?",["Giáp cốt","Kim văn","Chữ Lệ","Chữ Khải"],2,"Theo đáp án chuẩn trong đề cương (*C): Chữ Lệ (thể chữ đơn giản hóa từ chữ Triện thời Tần – Hán)."],["99","egypt","Người Ai Cập cho rằng nguyên nhân bệnh tật xuất phát từ đâu?",["Lời nguyền của các Pharaoh","Ma quỷ và tà thần","Sự không bình thường của mạch máu","Thần sông Nile trừng phạt"],2,"Nhờ kỹ thuật ướp xác, y học Ai Cập cổ đại nhận thức được bệnh tật bắt nguồn từ sự bất thường của hệ thống mạch máu."],["100","meso","Một trong bảy kỳ quan nổi tiếng của thế giới cổ đại được xây dựng trong thời kỳ nào của văn minh Lưỡng Hà?",["Nhà nước thành bang của người Sumer","Đế chế Akkad","Đế quốc cổ Babylon","Đế quốc Tân Babylon"],3,"Vườn treo Babylon (một trong 7 kỳ quan thế giới cổ đại) được xây dựng dưới thời đế quốc Tân Babylon."],["101","india","Bà La Môn giáo bắt nguồn từ tôn giáo nào?",["Phật giáo","Đạo giáo","Vệ Đà giáo","Hồi giáo"],2,"Bà La Môn giáo phát triển trực tiếp từ Vệ Đà giáo (tín ngưỡng và các bài thánh ca Veda của người Aryan)."],["102","egypt","Công cụ nào trở nên phổ biến trong thời kỳ Trung vương quốc Ai Cập?",["Công cụ bằng sắt","Công cụ bằng đồng thau","Công cụ bằng đá cuội","Công cụ bằng gỗ"],1,"Thời kỳ Trung vương quốc Ai Cập chứng kiến sự phổ biến rộng rãi của các công cụ bằng đồng thau."],["103","meso","Thần Ea trong văn minh Lưỡng Hà được xem là vị thần của yếu tố nào?",["Đất","Nước","Gió","Lửa"],1,"Thần Ea (Enki) là vị thần của nước ngọt, trí tuệ và sự sáng tạo trong thần thoại Lưỡng Hà."],["104","meso","Đồng bằng Lưỡng Hà tiếp giáp với sa mạc nào?",["Kalahari","Patagonia","Great Victoria","Syria"],3,"Phía Tây và Tây Nam của đồng bằng Lưỡng Hà tiếp giáp trực tiếp với sa mạc Syria."],["105","egypt","Công cụ “Nhật khuê” của người Ai Cập dùng để làm gì?",["Đo lượng mưa","Đo thời gian dựa vào bóng nắng","Đo chiều cao Kim Tự Tháp","Đo khoảng cách giữa các vì sao"],1,"Nhật khuê là đồng hồ mặt trời cổ đại của người Ai Cập dùng để đo thời gian trong ngày dựa vào độ dài và hướng bóng nắng."],["106","meso","Phía Bắc vùng Lưỡng Hà tiếp giáp cao nguyên nào?",["Armernia","Putorana","Cameron","Yili"],0,"Phía Bắc vùng Lưỡng Hà tiếp giáp với cao nguyên Armenia — nơi bắt nguồn của hai con sông Tigris và Euphrates."],["107","india","Nền văn minh lưu vực sông Ấn hình thành vào khoảng…",["2000 TCN","1500 TCN","3000 TCN","1000 TCN"],2,"Nền văn minh lưu vực sông Ấn (Harappa – Mohenjo-Daro) bắt đầu hình thành vào khoảng năm 3000 TCN."],["108","meso","Người Sumer dùng đất sét để làm gì?",["Làm gốm","Xây dựng","Lưu giữ chữ viết","Cả 3 đều đúng"],3,"Người Sumer tận dụng nguồn đất sét dồi dào ven sông để làm đồ gốm, đóng gạch xây dựng và làm bảng khắc chữ hình nêm."],["109","china","Vị vua sáng lập triều đại nhà Thương?",["Vũ Vương","Chu Văn Vương","Thành Thang","Trụ Vương"],2,"Thành Thang là vị vua đã lật đổ nhà Hạ và sáng lập nên triều đại nhà Thương."],["110","india","Phật giáo ra đời vào khoảng thế kỷ nào?",["VII TCN","VI TCN","V TCN","IV TCN"],1,"Phật giáo ra đời tại Ấn Độ vào khoảng giữa thế kỷ VI TCN do Siddhartha Gautama sáng lập."],["111","meso","Công trình kiến trúc nào của Lưỡng Hà được UNESCO công nhận năm 2019?",["Kim tự tháp Giza","Thành cổ Babylon","Đền Parthenon","Taj Mahal"],1,"Năm 2019, quần thể di tích Thành cổ Babylon (Iraq) được UNESCO công nhận là Di sản Văn hóa Thế giới."],["112","india","Tầng lớp nào trong Bà La Môn giáo chỉ được phục dịch?",["Bà La Môn","Sát đế lợi","Phệ xá","Thủ đà la"],3,"Thủ đà la (Sudra) là đẳng cấp thấp nhất trong xã hội Bà La Môn giáo, chỉ được làm công việc nặng nhọc và phục dịch."],["113","meso","Giai đoạn nào của Lưỡng Hà xuất hiện chính quyền trung ương?",["Nhà nước Sumer","Đế chế Akkad","Cổ Babylon","Tân Babylon"],1,"Dưới thời Đế chế Akkad do vua Sargon đứng đầu, Lưỡng Hà lần đầu tiên có chính quyền trung ương thống nhất."],["114","egypt","Kim Tự Tháp được xây dựng chủ yếu để làm gì?",["Nơi nghi lễ","Lăng mộ Pharaoh","Kho lương thực","Nơi họp quan lại"],1,"Về công năng kiến trúc cụ thể, Kim Tự Tháp được xây dựng chủ yếu làm lăng mộ kiên cố cho các Pharaoh."],["115","china","Người Vượn Bắc Kinh xuất hiện vào khoảng…",["100.000 TCN","200.000 TCN","300.000 TCN","400.000 TCN"],3,"Di cốt Người Vượn Bắc Kinh được phát hiện có niên đại khoảng 400.000 năm TCN."],["116","meso","Cư dân đầu tiên xây dựng các đền Ziggurat?",["Babylon","Sumer","Assyria","Akkad"],1,"Người Sumer là những cư dân đầu tiên sáng tạo và xây dựng các tháp đền Ziggurat ở Lưỡng Hà."],["117","china","Chữ viết đầu tiên của Trung Quốc?",["Giáp Cốt Văn","Kim Văn","Chữ Triện","Chữ Khải"],0,"Giáp Cốt Văn (chữ khắc trên mai rùa và xương thú thời nhà Thương) là hệ thống chữ viết đầu tiên của Trung Quốc."],["118","india","Người sáng lập Phật giáo:",["Krishna","Mahavira","Siddhartha Gautama","Ashoka"],2,"Siddhartha Gautama (Tất Đạt Đa Cồ Đàm — Đức Phật Thích Ca Mâu Ni) là người sáng lập Phật giáo."],["119","meso","Nội dung văn học Lưỡng Hà chịu ảnh hưởng từ yếu tố nào?",["Chiến tranh","Tôn giáo – thần linh","Nông nghiệp","Kiến trúc"],1,"Văn học Lưỡng Hà cổ đại chịu ảnh hưởng sâu sắc từ thế giới quan tôn giáo và các truyền thuyết thần linh."],["120","india","Thành phố nào quy hoạch theo ô bàn cờ, có tường thành và bể nước nghi lễ?",["Delhi","Mumbai","Mohenjo-Daro","Lahore"],2,"Mohenjo-Daro là đô thị tiêu biểu của văn minh sông Ấn với quy hoạch đường phố theo ô bàn cờ, tường thành kiên cố và Đại Bể Tắm nghi lễ."],["121","meso","Đế chế nào thống trị Lưỡng Hà sau Sumer?",["Babylon","Sumer","Assyria","Akkad"],3,"Đế chế Akkad (của vua Sargon) là thế lực thống trị toàn vùng Lưỡng Hà ngay sau thời kỳ các thành bang Sumer."],["122","egypt","Tượng Nhân Sư có vai trò gì?",["Quyền lực quân sự","Canh giữ lăng mộ","Đại diện cho Anubis","Nơi nghi lễ"],1,"Tượng Nhân Sư đặt trước quần thể Kim tự tháp Giza đóng vai trò vị thần hộ mệnh canh giữ lăng mộ Pharaoh."],["123","india","Điểm khác biệt của Phật giáo so với Bà La Môn giáo:",["Đề cao nghi lễ","Phân chia đẳng cấp","Phản đối đẳng cấp","Đề cao Bà La Môn"],2,"Điểm tiến bộ cốt lõi của Phật giáo là phản đối chế độ phân chia đẳng cấp Varna của Bà La Môn giáo."],["124","meso","Lịch âm Sumer dựa vào…",["Mặt Trời","Sao Kim","Sao Mộc","Mặt Trăng"],3,"Âm lịch của người Sumer được tính dựa theo chu kỳ tròn khuyết của Mặt Trăng."],["125","india","Vua Ashoka truyền bá Phật giáo bằng cách nào?",["Lập tu viện ở châu Âu","Biên soạn kinh Veda","Dựng trụ đá, gửi sứ giả","Cấm tôn giáo khác"],2,"Hoàng đế Ashoka cho khắc các sắc lệnh Phật giáo lên các trụ đá khắp đất nước và cử sứ giả truyền bá Phật giáo ra nước ngoài."],["126","meso","Giai đoạn nào hình thành các thành bang Uruk, Ur…?",["Sumer","Akkad","Cổ Babylon","Tân Babylon"],0,"Giai đoạn người Sumer định cư ở hạ lưu Lưỡng Hà đã hình thành nên các thành bang nổi tiếng như Uruk, Ur, Lagash..."],["127","india","Người Harappa nổi bật với kỹ thuật nào?",["Đúc sắt","Gốm tinh xảo","Tượng đá lớn","Tơ lụa"],1,"Cư dân văn hóa Harappa nổi tiếng với kỹ thuật chế tác đồ gốm tinh xảo trên bàn xoay và trang trí hoa văn độc đáo."],["128","meso","Bộ luật Hammurabi có bao nhiêu điều?",["180","200","282","320"],2,"Bộ luật Hammurabi của vương quốc Cổ Babylon bao gồm 282 điều luật được khắc trên bia đá bazan đen."]],"shorts":[[1,"egypt","Sự khác biệt lớn nhất về mặt chính trị của nền văn minh Ai Cập và Lưỡng Hà là gì?","Ai Cập sớm hình thành nhà nước quân chủ chuyên chế trung ương tập quyền thống nhất do Pharaoh đứng đầu; trong khi Lưỡng Hà tồn tại lâu dài dưới dạng các thành bang phân tán, thường xuyên chiến tranh tranh giành quyền lực trước khi được thống nhất thành đế chế.","Ai Cập bị sa mạc bao bọc nên dễ thống nhất tập quyền sớm; Lưỡng Hà địa hình mở dễ bị xâm nhập nên chia cắt thành nhiều thành bang.",["Trung ương tập quyền (Ai Cập)","Thành bang phân tán (Lưỡng Hà)","Pharaoh chuyên chế"]],[2,"china","Theo tư tưởng Nho gia, Ngũ thường (Nhân, Lễ, Nghĩa, Trí, Tín) là các đức tính cần phải có của đối tượng nào trong xã hội?","Là chuẩn mực đạo đức cốt lõi mà người quân tử (và tầng lớp sĩ đại phu, người cầm quyền) bắt buộc phải tu dưỡng và thực hành.","Khổng Tử đề cao việc tu thân của người quân tử để làm gương giáo hóa dân chúng và trị quốc.",["Người quân tử","Sĩ đại phu / Người cầm quyền","Nhân – Lễ – Nghĩa – Trí – Tín"]],[3,"india","Theo đạo Phật nguyên thủy, nguyên nhân của sự đau khổ là do đâu?","Do lòng tham ái, dục vọng, sự si mê (vô minh) và chấp trước của con người vào những ham muốn vô thường trong cuộc sống.","Nội dung của Tập đế trong Tứ diệu đế chỉ rõ: chính tham – sân – si là cội nguồn trói buộc con người trong vòng luân hồi khổ đau.",["Tham ái / Dục vọng","Vô minh (si mê)","Tập đế"]],[4,"meso","Vì sao chữ viết của người Lưỡng Hà cổ đại bị biến đổi từ chữ tượng hình sang chữ hình nêm (chữ tiết hình)?","Do người Lưỡng Hà viết bằng cách dùng que sậy vót nhọn ấn lên các tấm bảng đất sét mềm; việc vẽ nét cong trên đất sét rất khó và dễ làm nhòe nét nên họ chuyển sang các nét thẳng góc cạnh giống đầu chiếc nêm.","Chất liệu đất sét và bút sậy đã quyết định hình thái nét thẳng hình nêm thay cho nét vẽ cong tượng hình.",["Bảng đất sét mềm","Que sậy vót nhọn","Khó vẽ nét cong → nét thẳng hình nêm"]],[5,"greece","Trung tâm của đời sống chính trị La Mã cổ đại là gì?","Là Viện Nguyên lão (Senatus), Đại hội nhân dân và Quảng trường La Mã (Forum Romanum) — nơi thảo luận, ban hành luật pháp và quyết định vận mệnh quốc gia.","Trong thời kỳ Cộng hòa La Mã, quyền lực tập trung tại Viện Nguyên lão và các hội nghị công dân tại Quảng trường trung tâm.",["Viện Nguyên lão","Quảng trường La Mã (Forum)","Đại hội nhân dân"]],[6,"greece","Thành bang nào được xem là thành bang điển hình cho chế độ cộng hòa dân chủ ở Hy Lạp cổ đại?","Thành bang Athen (đặc biệt phát triển rực rỡ vào thế kỷ V TCN dưới thời chấp chính quan Pericles).","Athen tổ chức bộ máy nhà nước thông qua Đại hội công dân, Hội đồng 500 người và Tòa án nhân dân, đặt nền móng cho khái niệm dân chủ phương Tây.",["Thành bang Athen","Đại hội công dân","Thời kỳ Pericles"]],[7,"china","Nguyên nhân dẫn đến sự xuất hiện chữ viết vào thời kỳ nhà Thương là gì?","Xuất phát từ nhu cầu ghi chép các lời tiên tri, nghi lễ bói toán của vua quan nhà Thương và nhu cầu quản lý hành chính, lưu trữ sự kiện của nhà nước.","Các thầy bói triều Thương khắc câu hỏi và kết quả bói toán lên mai rùa, xương thú, hình thành nên chữ Giáp cốt.",["Nhu cầu bói toán – tế lễ","Quản lý hành chính nhà nước","Khắc trên mai rùa, xương thú"]],[8,"greece","Trong thần thoại Hy Lạp, vị thần nào được xem là vị thần tối cao?","Thần Zeus — vị vua của các vị thần trên đỉnh Olympus, cai quản bầu trời, sấm sét và trật tự vũ trụ.","Sau khi đánh bại các Titan, Zeus trở thành chúa tể đỉnh Olympus và đứng đầu hệ thống đa thần giáo Hy Lạp.",["Thần Zeus","Đỉnh Olympus","Thần bầu trời và sấm sét"]],[9,"india","Vì sao người Aryan xuất hiện tại lục địa Ấn Độ vào thiên niên kỷ thứ II TCN?","Do sự gia tăng dân số, biến đổi khí hậu và nhu cầu tìm kiếm đồng cỏ mới chăn thả gia súc nên các bộ lạc du mục Aryan từ vùng Trung Á đã di cư qua các đèo núi phía Tây Bắc tràn vào lưu vực sông Ấn.","Người Aryan vốn là tộc người du mục gốc Ấn-Âu di cư từ thảo nguyên Trung Á xuống miền Bắc Ấn Độ.",["Tộc người du mục từ Trung Á","Tìm đồng cỏ chăn thả gia súc","Di cư vào Tây Bắc Ấn Độ"]],[10,"india","Ai là người sáng lập ra đạo Bà La Môn ở Ấn Độ?","Đạo Bà La Môn không có một cá nhân sáng lập cụ thể mà do tầng lớp tăng lữ (Brahmin) của người Aryan tổng hợp, hệ thống hóa từ các tín ngưỡng dân gian và kinh Vệ Đà.","Khác với Phật giáo do Đức Phật sáng lập, Bà La Môn giáo hình thành tự nhiên qua quá trình phát triển của tầng lớp tu sĩ Brahmin.",["Không có cá nhân sáng lập cụ thể","Tầng lớp tăng lữ Brahmin hệ thống hóa","Phát triển từ kinh Vệ Đà"]],[11,"china","Kể tên 3 triều đại đầu tiên trong lịch sử của văn minh Trung Quốc.","Ba triều đại đầu tiên là: Nhà Hạ (khoảng TK XXI – XVI TCN), Nhà Thương (khoảng TK XVI – XI TCN) và Nhà Chu (khoảng TK XI – III TCN).","Trình tự kinh điển của lịch sử Trung Hoa cổ đại: Hạ → Thương → Chu (Tam đại).",["Nhà Hạ","Nhà Thương","Nhà Chu"]],[12,"india","Theo đạo Phật nguyên thủy, Niết bàn là gì?","Niết bàn (Nirvana) là trạng thái giải thoát tối cao, dập tắt hoàn toàn ngọn lửa tham – sân – si và chấm dứt vòng luân hồi sinh tử, đạt đến sự thanh thản vĩnh hằng.","Niết bàn không phải là một thiên đường vật chất mà là cảnh giới tâm linh giải thoát hoàn toàn khỏi khổ đau.",["Trạng thái giải thoát tối cao","Dập tắt tham – sân – si","Chấm dứt luân hồi, thanh thản vĩnh hằng"]],[13,"china","Ý nghĩa của sự ra đời chữ viết của người Trung Quốc vào thời nhà Thương là gì?","Đánh dấu bước tiến vượt bậc đưa Trung Quốc bước vào thời đại văn minh; giúp ghi chép lịch sử, bảo tồn di sản văn hóa, truyền bá tư tưởng và đặt nền móng trực tiếp cho hệ thống chữ Hán ngày nay.","Nhờ chữ Giáp cốt và các thế hệ chữ Hán kế tiếp, nền văn hóa Trung Hoa được lưu truyền liên tục qua hàng nghìn năm.",["Bước vào thời đại văn minh","Lưu giữ lịch sử và văn hóa","Nền móng chữ Hán hiện đại"]],[14,"india","Trong chế độ đẳng cấp Varna, đẳng cấp nào cao nhất?","Đẳng cấp Brahmin (Bà La Môn — tầng lớp tăng lữ, giáo sĩ) giữ địa vị cao nhất, nắm độc quyền giải thích kinh Veda và chủ trì nghi lễ tôn giáo.","Theo thần thoại Ấn Độ, Brahmin được sinh ra từ miệng của thần sáng tạo Brahma nên giữ vị trí tối thượng.",["Brahmin (Bà La Môn)","Tầng lớp tăng lữ – giáo sĩ","Nắm độc quyền tôn giáo & tri thức"]],[15,"greece","Trong nền văn chương Hy Lạp, ai là tác giả của hai tác phẩm thi ca lớn Iliad và Odyssey?","Nhà thơ mù Homer (sống vào khoảng thế kỷ VIII TCN).","Iliad và Odyssey là hai bộ sử thi anh hùng ca mở đầu cho nền văn học châu Âu.",["Nhà thơ Homer","Thế kỷ VIII TCN","Sử thi chiến tranh thành Troy"]],[16,"meso","Tộc người nào đã xây dựng nền văn minh đầu tiên ở Lưỡng Hà?","Người Sumer (Sumerian) — cư dân sinh sống tại vùng hạ lưu Lưỡng Hà từ khoảng thiên niên kỷ IV TCN.","Người Sumer sáng tạo ra chữ hình nêm, hệ đếm 60, tháp Ziggurat và các thành bang đầu tiên.",["Người Sumer (Sumerian)","Hạ lưu Lưỡng Hà","Thiên niên kỷ IV TCN"]],[17,"egypt","Sự khác biệt lớn nhất về mặt địa hình của nền văn minh Ai Cập và Lưỡng Hà vào thời cổ đại là gì?","Ai Cập có địa hình khép kín, được bao bọc bởi sa mạc rộng lớn, biển và thác nước nên ít bị ngoại xâm; trong khi Lưỡng Hà có địa hình đồng bằng mở, bằng phẳng, không có rào cản tự nhiên nên thường xuyên bị các tộc người bên ngoài xâm nhập.","Địa hình 'đóng' giúp Ai Cập ổn định lâu dài; địa hình 'mở' khiến Lưỡng Hà liên tục thay đổi vương triều nhưng giao lưu thương mại sôi động.",["Ai Cập địa hình khép kín (sa mạc, biển bao bọc)","Lưỡng Hà địa hình mở (đồng bằng trống trải)","Tác động đến an ninh & giao lưu"]],[18,"china","Trong xã hội của Khổng Tử, ông nhấn mạnh những mối liên kết xã hội cơ bản nào?","Khổng Tử nhấn mạnh trật tự đạo đức và danh phận trong xã hội thông qua các mối quan hệ cốt lõi (sau này hệ thống hóa thành Ngũ luân / Tam cương): Vua – Tôi, Cha – Con, Chồng – Vợ, Anh – Em và Bạn bè.","Học thuyết 'Chính danh' của Khổng Tử yêu cầu mỗi người làm đúng bổn phận trong 5 mối quan hệ xã hội để thiên hạ thái bình.",["Vua – Tôi, Cha – Con, Chồng – Vợ","Anh – Em và Bạn bè (Ngũ luân)","Thuyết Chính danh & Lễ trị"]]],"essays":[[1,"Câu 1: Phân tích những điều kiện tự nhiên và xã hội đã góp phần hình thành các nền văn minh cổ đại phương Đông (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc). Từ đó, làm rõ vai trò của các con sông lớn đối với sự phát triển kinh tế, chính trị và văn hóa của các nền văn minh này.",["Tầng 1 — Điều kiện tự nhiên & xã hội: Lưu vực các con sông lớn (Nile, Tigris–Euphrates, Ấn–Hằng, Hoàng Hà–Trường Giang) có đất phù sa màu mỡ, khí hậu ấm áp; xã hội phân hóa giai cấp, xuất hiện công cụ kim khí và nhu cầu trị thủy – thủy lợi quy mô lớn.","Tầng 2 — Vai trò toàn diện của các con sông lớn: Kinh tế (nông nghiệp tưới tiêu, giao thương đường thủy); Chính trị (thúc đẩy liên kết cộng đồng, hình thành sớm nhà nước quân chủ chuyên chế trung ương tập quyền); Văn hóa – Khoa học (thiên văn, lịch pháp, toán học, chữ viết và tín ngưỡng thờ thần sông).","Tầng 3 — Đánh giá & Liên hệ: Các dòng sông là 'chiếc nôi' khai sinh văn minh nhân loại và đặt nền móng bền vững cho bản sắc văn hóa phương Đông."],"1. Điều kiện tự nhiên và xã hội hình thành văn minh cổ đại phương Đông:\n- Điều kiện tự nhiên: Cả bốn trung tâm văn minh lớn (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc) đều hình thành trên lưu vực những dòng sông lớn: sông Nile (Ai Cập), sông Tigris và Euphrates (Lưỡng Hà), sông Ấn và sông Hằng (Ấn Độ), sông Hoàng Hà và Trường Giang (Trung Quốc). Khu vực này có đồng bằng phù sa màu mỡ, đất đai tơi xốp dễ canh tác bằng công cụ thô sơ, khí hậu nhiệt đới và cận nhiệt đới ấm áp cùng nguồn nước dồi dào thuận lợi cho sản xuất nông nghiệp và định cư lâu dài.\n- Điều kiện xã hội: Vào cuối thiên niên kỷ IV – III TCN, công cụ đồng đỏ và đồng thau ra đời giúp năng suất lao động tăng cao, xuất hiện sản phẩm dư thừa. Xã hội phân hóa sâu sắc thành giai cấp thống trị (vua, quý tộc, tăng lữ) và giai cấp bị trị (nông dân công xã, nô lệ). Bên cạnh đó, nhu cầu trị thủy, đào kênh dẫn nước và chống ngoại xâm đòi hỏi sự tập trung sức người, sức của trên quy mô lớn, thúc đẩy nhà nước sớm ra đời.\n\n2. Vai trò của các con sông lớn đối với kinh tế, chính trị và văn hóa:\n- Về kinh tế: Phù sa bồi đắp hằng năm biến lưu vực các dòng sông thành những vựa lúa khổng lồ (lúa mì, lúa mạch ở Ai Cập, Lưỡng Hà, Ấn Độ; kê, lúa nước ở Trung Quốc), đưa nông nghiệp tưới tiêu trở thành ngành kinh tế chủ đạo. Đồng thời, các dòng sông tạo nên huyết mạch giao thông đường thủy, thúc đẩy thủ công nghiệp và trao đổi thương mại giữa các vùng.\n- Về chính trị: Để đắp đê chống lũ (như sông Hoàng Hà, Tigris – Euphrates) và điều tiết nước mùa lũ (sông Nile), các công xã nông thôn buộc phải liên kết chặt chẽ dưới một quyền lực chỉ huy thống nhất. Từ đó hình thành sớm mô hình nhà nước quân chủ chuyên chế trung ương tập quyền, đứng đầu là vị vua có quyền lực tối thượng và được thần thánh hóa (Pharaoh ở Ai Cập, Thiên tử ở Trung Quốc).\n- Về văn hóa và khoa học: Nhịp điệu lên xuống của nước sông thúc đẩy cư dân quan sát bầu trời, sáng tạo ra lịch pháp (Dương lịch Ai Cập, Âm lịch Lưỡng Hà – Trung Quốc) để phục vụ mùa vụ. Nhu cầu đo đạc lại ruộng đất sau mỗi mùa nước lũ khiến Hình học và Số học phát triển sớm (số Pi, hệ đếm 60). Trong đời sống tinh thần, các dòng sông được tôn thờ như những vị thần ban sự sống (thần sông Nile Hapi, sông Hằng linh thiêng), nuôi dưỡng nên kho tàng thần thoại, văn học và kiến trúc độc đáo.\n\n3. Kết luận:\nCác con sông lớn không chỉ cung cấp nền tảng vật chất mà còn định hình tư duy cộng đồng, thể chế chính trị và bản sắc văn hóa phương Đông cổ đại — những chiếc nôi đầu tiên đưa nhân loại bước vào kỷ nguyên văn minh."],[2,"Câu 2: Trình bày và đánh giá những thành tựu tiêu biểu của văn minh Hy Lạp cổ đại. Theo anh/chị, những giá trị nào của nền văn minh này còn ảnh hưởng đến thế giới hiện đại? Hãy phân tích và lấy ví dụ cụ thể.",["Tầng 1 — Thành tựu tiêu biểu: Chữ viết (hệ chữ cái 24 ký tự); Văn học – Nghệ thuật (sử thi Homer, bi kịch, đền Parthenon, tượng lực sĩ ném đĩa); Khoa học tự nhiên (Thales, Pythagoras, Archimedes, Euclid, Hippocrates); Triết học (Socrates, Plato, Aristotle) và Thể chế dân chủ chủ nô Athen.","Tầng 2 — Đánh giá chung: Tính nhân văn sâu sắc ('con người là thước đo của vạn vật'), tính khoa học – duy lý cao và đặt nền tảng trực tiếp cho văn minh phương Tây.","Tầng 3 — Giá trị ảnh hưởng đến thế giới hiện đại (kèm ví dụ): Hệ thống chữ cái Latinh; Thể chế dân chủ & nhà nước pháp quyền; Tư duy khoa học – định lý toán/lý; Văn hóa thể thao Olympic."],"1. Những thành tựu tiêu biểu của văn minh Hy Lạp cổ đại:\n- Chữ viết: Tiếp thu chữ cái Phoenicia và bổ sung nguyên âm, người Hy Lạp sáng tạo ra hệ thống chữ cái gồm 24 ký tự hoàn chỉnh, ngắn gọn và linh hoạt.\n- Văn học và Nghệ thuật:\n  + Văn học: Nổi bật với hai bộ sử thi bất hủ Iliad và Odyssey của Homer cùng nghệ thuật kịch (bi kịch của Aeschylus, Sophocles và hài kịch của Aristophanes).\n  + Kiến trúc và Điêu khắc: Đạt tới tỷ lệ vàng và vẻ đẹp chuẩn mực, tiêu biểu là đền Parthenon ở Athen, tượng Lực sĩ ném đĩa (Myron), tượng Thần Vệ nữ thành Milo.\n- Khoa học tự nhiên: Hy Lạp là quê hương của nhiều nhà khoa học đặt nền móng cho khoa học hiện đại như Thales, Pythagoras, Euclid (hình học), Archimedes (vật lý – lực đẩy, đòn bẩy), Hippocrates (cha đẻ y học phương Tây).\n- Triết học: Phát triển rực rỡ với hai trường phái duy vật (Thales, Democritus) và duy tâm (Socrates, Plato, Aristotle — nhà bác học bách khoa).\n- Thể chế chính trị: Thành bang Athen xây dựng mô hình dân chủ chủ nô tiên tiến với Đại hội công dân, Hội đồng 500 người và tòa án nhân dân.\n\n2. Đánh giá khái quát:\nVăn minh Hy Lạp cổ đại đạt trình độ phát triển toàn diện, mang tính khai phóng, duy lý và đề cao giá trị con người ('Con người là thước đo của vạn vật'). Tuy vẫn mang hạn chế lịch sử của xã hội chiếm hữu nô lệ (nô lệ và phụ nữ chưa có quyền công dân), văn minh Hy Lạp đã đặt nền móng trực tiếp cho sự phát triển của văn minh châu Âu và nhân loại.\n\n3. Những giá trị còn ảnh hưởng sâu sắc đến thế giới hiện đại (Ví dụ cụ thể):\n- Hệ thống chữ cái: Bảng chữ cái Hy Lạp là cơ sở hình thành chữ cái Latinh và chữ Slavơ đang được hàng tỷ người trên thế giới sử dụng ngày nay (kể cả chữ Quốc ngữ Việt Nam).\n- Tư tưởng dân chủ và quản trị nhà nước: Nguyên tắc công dân tham gia thảo luận, bỏ phiếu quyết định các vấn đề chung của Athen là tiền đề cho chế độ dân chủ đại nghị, bầu cử phổ thông và nhà nước pháp quyền hiện đại.\n- Nền tảng khoa học – giáo dục: Các định lý Pythagoras, hình học Euclid, nguyên lý Archimedes hay 'Lời thề Hippocrates' của ngành y vẫn được giảng dạy và ứng dụng trực tiếp trong trường học, bệnh viện toàn cầu.\n- Văn hóa thể thao và tinh thần hòa bình: Đại hội thể thao Olympic khởi nguồn từ năm 776 TCN tại Olympia đã được khôi phục thành Thế vận hội Olympic hiện đại tổ chức 4 năm/lần, biểu tượng cho tinh thần đoàn kết và hòa bình nhân loại."]]}</script>
+
+  <!-- HARDENED IIFE APPLICATION ENGINE -->
+  <script>
+  (function() {
+    "use strict";
+
+    /* ==================== CLOUD & ACCOUNT CONFIG ==================== */
+    // Nếu bạn tạo Firebase Realtime Database miễn phí (https://...firebaseio.com),
+    // Dán URL Firebase dùng chung vào DEFAULT_CLOUD_ENDPOINT, hoặc mở trang bằng URL có tham số ?db=... .
+    const DEFAULT_CLOUD_ENDPOINT = "";
+
+    const rawEl = document.getElementById("ls1-data");
+    const DB_RAW = JSON.parse(rawEl.textContent);
+    rawEl.remove();
+
+    const CIV_NAMES = {
+      egypt: "🏺 Ai Cập",
+      meso: "🏛️ Lưỡng Hà",
+      india: "☸️ Ấn Độ",
+      china: "🐉 Trung Quốc",
+      greece: "⚔️ Hy Lạp – La Mã"
+    };
+
+    const MCQS = DB_RAW.mcqs.map((item, idx) => ({
+      id: idx + 1,
+      num: String(item[0]),
+      civ: item[1],
+      q: item[2],
+      opts: item[3],
+      ans: item[4],
+      exp: item[5]
+    }));
+
+    const SHORTS = DB_RAW.shorts.map(item => ({
+      id: item[0],
+      civ: item[1],
+      q: item[2],
+      ans: item[3],
+      exp: item[4],
+      keys: item[5]
+    }));
+
+    const ESSAYS = DB_RAW.essays.map(item => ({
+      id: item[0],
+      q: item[1],
+      outline: item[2],
+      sample: item[3]
+    }));
+
+    /* ==================== PERMANENT STORAGE & CLOUD SYNC ==================== */
+    const LS_MASTERED_KEY = "LS1_MASTERED_IDS_V5";
+    const LS_WRONG_KEY = "LS1_WRONG_IDS_V5";
+    const LS_LB_KEY = "LS1_LEADERBOARD_PERMANENT_V5";
+    const LS_STUDENT_KEY = "LS1_STUDENT_SESSION_V5";
+    const LS_CLOUD_URL_KEY = "LS1_CLOUD_ENDPOINT_V5";
+    const LEGACY_LB_KEYS = ["LS1_LEADERBOARD_VAULT_V4", "LS1_PREMIUM_LEADERBOARD_V3", "LS1_LEADERBOARD_V2", "ls1_leaderboard"];
+    const IDB_NAME = "LS1_Master_Permanent_DB";
+    const IDB_STORE = "leaderboard";
+
+    // Support auto-configuring cloud database via URL query ?db=https://...
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramDb = (urlParams.get("db") || "").trim();
+    if (paramDb && /^https?:\/\//i.test(paramDb)) {
+      localStorage.setItem(LS_CLOUD_URL_KEY, paramDb.replace(/\/+$/, ""));
+    }
+
+    function getCloudEndpoint() {
+      const saved = (localStorage.getItem(LS_CLOUD_URL_KEY) || "").trim();
+      const raw = saved || DEFAULT_CLOUD_ENDPOINT.trim();
+      return raw ? raw.replace(/\/+$/, "") : "";
+    }
+
+    let masteredSet = new Set(JSON.parse(localStorage.getItem(LS_MASTERED_KEY) || "[]"));
+    let wrongSet = new Set(JSON.parse(localStorage.getItem(LS_WRONG_KEY) || "[]"));
+    let leaderboardCache = [];
+    let currentStudent = null;
+    let pendingLoginAction = null;
+
+    try {
+      const savedStudent = JSON.parse(localStorage.getItem(LS_STUDENT_KEY) || "null");
+      if (savedStudent && savedStudent.gmail && savedStudent.name && savedStudent.mssv && savedStudent.className) {
+        currentStudent = savedStudent;
+      }
+    } catch (e) {}
+
+    function saveProgressSets() {
+      localStorage.setItem(LS_MASTERED_KEY, JSON.stringify([...masteredSet]));
+      localStorage.setItem(LS_WRONG_KEY, JSON.stringify([...wrongSet]));
+      updateHomeStats();
+    }
+
+    function openVaultIDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) return resolve(null);
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: "uid" });
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    function normalizeRecord(rec) {
+      if (!rec || typeof rec !== "object") return null;
+      const uid = String(rec.uid || `${rec.gmail || rec.mssv || rec.name || "Anon"}_${rec.ts || Math.random()}_${rec.score}`);
+      return {
+        uid,
+        gmail: String(rec.gmail || "").trim().toLowerCase(),
+        name: String(rec.name || "Thí sinh").trim(),
+        mssv: String(rec.mssv || "—").trim(),
+        className: String(rec.className || rec.lop || "—").trim(),
+        mode: rec.mode === "practice" ? "practice" : "exam",
+        score: Number(rec.score || 0),
+        detail: String(rec.detail || ""),
+        status: String(rec.status || "Hợp lệ"),
+        date: String(rec.date || new Date().toLocaleString("vi-VN")),
+        ts: Number(rec.ts || Date.now()),
+        synced: Boolean(rec.synced)
+      };
+    }
+
+    async function persistLocalLeaderboard(list) {
+      try { localStorage.setItem(LS_LB_KEY, JSON.stringify(list)); } catch (e) {}
+      const db = await openVaultIDB();
+      if (db) {
+        try {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          const store = tx.objectStore(IDB_STORE);
+          list.forEach(item => store.put(item));
+        } catch (e) {}
+      }
+    }
+
+    async function pushRecordToCloud(record) {
+      const endpoint = getCloudEndpoint();
+      if (!endpoint) return false;
+      try {
+        if (endpoint.includes("firebaseio.com") || endpoint.includes("firebasedatabase.app")) {
+          const resp = await fetch(`${endpoint}/ls1_leaderboard/${encodeURIComponent(record.uid)}.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...record, synced: true })
+          });
+          return resp.ok;
+        } else {
+          // Generic Webhook / Google Apps Script POST
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "add", record })
+          });
+          return resp.ok;
+        }
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function fetchCloudRecords() {
+      const endpoint = getCloudEndpoint();
+      const badge = document.getElementById("cloud-status-badge");
+      if (!endpoint) {
+        if (badge) {
+          badge.className = "cloud-badge cloud-local";
+          badge.textContent = "🟡 Lưu cục bộ (Bấm 'Kết nối Cloud chung' để đồng bộ mọi Gmail)";
+        }
+        return [];
+      }
+      try {
+        let fetchUrl = endpoint;
+        if (endpoint.includes("firebaseio.com") || endpoint.includes("firebasedatabase.app")) {
+          fetchUrl = `${endpoint}/ls1_leaderboard.json`;
+        }
+        const resp = await fetch(fetchUrl, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Cloud HTTP " + resp.status);
+        const data = await resp.json();
+        const arr = Array.isArray(data)
+          ? data
+          : (data && typeof data === "object" ? Object.values(data) : []);
+        if (badge) {
+          badge.className = "cloud-badge cloud-online";
+          badge.textContent = "🟢 Đã kết nối Bảng Vàng Cloud chung (Vĩnh viễn)";
+        }
+        return arr.map(normalizeRecord).filter(Boolean);
+      } catch (e) {
+        if (badge) {
+          badge.className = "cloud-badge cloud-local";
+          badge.textContent = "🟠 Mất kết nối Cloud tạm thời (Đang dùng bản lưu dự phòng)";
+        }
+        return [];
+      }
+    }
+
+    // Permanent merge: NEVER deletes old records (no 1-week expiration)
+    async function loadAndMergeLeaderboard(syncCloud = true) {
+      const map = new Map();
+      const ingest = (arr) => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach((raw) => {
+          const rec = normalizeRecord(raw);
+          if (rec) map.set(rec.uid, rec);
+        });
+      };
+
+      try { ingest(JSON.parse(localStorage.getItem(LS_LB_KEY) || "[]")); } catch (e) {}
+      LEGACY_LB_KEYS.forEach(k => {
+        try { ingest(JSON.parse(localStorage.getItem(k) || "[]")); } catch (e) {}
+      });
+
+      const db = await openVaultIDB();
+      if (db) {
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, "readonly");
+            const req = tx.objectStore(IDB_STORE).getAll();
+            req.onsuccess = () => { ingest(req.result || []); resolve(); };
+            req.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+
+      if (syncCloud && getCloudEndpoint()) {
+        // Push any unsynced local records first
+        for (const rec of map.values()) {
+          if (!rec.synced) {
+            const ok = await pushRecordToCloud(rec);
+            if (ok) rec.synced = true;
+          }
+        }
+        const cloudList = await fetchCloudRecords();
+        cloudList.forEach(rec => map.set(rec.uid, { ...rec, synced: true }));
+      } else {
+        await fetchCloudRecords();
+      }
+
+      leaderboardCache = [...map.values()].sort((a, b) => b.score - a.score || a.ts - b.ts);
+      await persistLocalLeaderboard(leaderboardCache);
+      renderLeaderboard();
+      updateHomeStats();
+    }
+
+    async function addLeaderboardEntry(entry) {
+      const uid = "ls1_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const record = normalizeRecord({
+        uid,
+        ts: Date.now(),
+        date: new Date().toLocaleString("vi-VN"),
+        synced: false,
+        ...entry
+      });
+      const ok = await pushRecordToCloud(record);
+      if (ok) record.synced = true;
+
+      leaderboardCache.unshift(record);
+      leaderboardCache.sort((a, b) => b.score - a.score || a.ts - b.ts);
+      await persistLocalLeaderboard(leaderboardCache);
+      await loadAndMergeLeaderboard(true);
+    }
+
+    /* ==================== STUDENT ACCOUNT LOGIN GATE ==================== */
+    function updateStudentUI() {
+      const topBtn = document.getElementById("topbar-account-btn");
+      const pracBanner = document.getElementById("prac-student-banner");
+      const examBox = document.getElementById("exam-account-box");
+
+      if (currentStudent) {
+        topBtn.classList.add("logged-in");
+        topBtn.textContent = `🎓 ${currentStudent.name} • ${currentStudent.mssv} (${currentStudent.className})`;
+
+        pracBanner.innerHTML = `
+          <div>
+            <span class="pill pill-greece">✔ Đã xác thực thí sinh</span>
+            <strong style="margin-left:6px;">${escapeHtml(currentStudent.name)}</strong>
+            <span style="color:var(--text-muted);font-size:0.88rem;"> • MSSV: <strong>${escapeHtml(currentStudent.mssv)}</strong> • Lớp: <strong>${escapeHtml(currentStudent.className)}</strong></span>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-prac-switch-acc">✏️ Đổi tài khoản</button>
+        `;
+        document.getElementById("btn-prac-switch-acc").addEventListener("click", () => openLoginModal(null));
+
+        examBox.innerHTML = `
+          <div style="font-weight:800;color:var(--primary);margin-bottom:4px;">🎓 Hồ sơ thí sinh dự thi:</div>
+          <div>Họ tên: <strong>${escapeHtml(currentStudent.name)}</strong></div>
+          <div>MSSV: <strong>${escapeHtml(currentStudent.mssv)}</strong> • Lớp: <strong>${escapeHtml(currentStudent.className)}</strong></div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-exam-switch-acc" style="margin-top:8px;width:100%;justify-content:center;">✏️ Đổi Gmail / Cập nhật thông tin</button>
+        `;
+        document.getElementById("btn-exam-switch-acc").addEventListener("click", () => openLoginModal(null));
+      } else {
+        topBtn.classList.remove("logged-in");
+        topBtn.textContent = "👤 Đăng nhập Sinh viên";
+
+        pracBanner.innerHTML = `
+          <div style="color:var(--danger);font-weight:700;font-size:0.9rem;">
+            🔒 Bạn chưa đăng nhập tài khoản Sinh viên (Gmail + MSSV + Lớp).
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-prac-login-now">👤 Đăng nhập ngay</button>
+        `;
+        document.getElementById("btn-prac-login-now").addEventListener("click", () => openLoginModal(null));
+
+        examBox.innerHTML = `
+          <div style="color:var(--danger);font-weight:700;margin-bottom:6px;">🔒 Yêu cầu đăng nhập trước khi vào phòng thi</div>
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:8px;">Cần nhập Gmail, Họ tên, Mã sinh viên và Lớp để đồng bộ điểm lên Bảng Vàng chung.</div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-exam-login-now" style="width:100%;justify-content:center;">👤 Đăng nhập Gmail &amp; MSSV</button>
+        `;
+        document.getElementById("btn-exam-login-now").addEventListener("click", () => openLoginModal(null));
+      }
+    }
+
+    function openLoginModal(afterLoginCallback) {
+      pendingLoginAction = afterLoginCallback || null;
+      const modal = document.getElementById("student-login-modal");
+      const errEl = document.getElementById("login-error-msg");
+      errEl.style.display = "none";
+
+      document.getElementById("login-gmail").value = currentStudent ? currentStudent.gmail : "";
+      document.getElementById("login-fullname").value = currentStudent ? currentStudent.name : "";
+      document.getElementById("login-mssv").value = currentStudent ? currentStudent.mssv : "";
+      document.getElementById("login-class").value = currentStudent ? currentStudent.className : "";
+      document.getElementById("btn-logout-student").style.display = currentStudent ? "inline-flex" : "none";
+
+      modal.classList.add("open");
+      setTimeout(() => document.getElementById("login-gmail").focus(), 60);
+    }
+
+    function requireStudentLogin(callback) {
+      if (currentStudent && currentStudent.gmail && currentStudent.name && currentStudent.mssv && currentStudent.className) {
+        callback(currentStudent);
+      } else {
+        openLoginModal(callback);
+      }
+    }
+
+    document.getElementById("topbar-account-btn").addEventListener("click", () => openLoginModal(null));
+    document.getElementById("btn-cancel-login").addEventListener("click", () => {
+      pendingLoginAction = null;
+      document.getElementById("student-login-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-logout-student").addEventListener("click", () => {
+      currentStudent = null;
+      localStorage.removeItem(LS_STUDENT_KEY);
+      updateStudentUI();
+      document.getElementById("student-login-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-save-login").addEventListener("click", () => {
+      const gmail = document.getElementById("login-gmail").value.trim().toLowerCase();
+      const name = document.getElementById("login-fullname").value.trim();
+      const mssv = document.getElementById("login-mssv").value.trim().toUpperCase();
+      const className = document.getElementById("login-class").value.trim().toUpperCase();
+      const errEl = document.getElementById("login-error-msg");
+
+      if (!gmail || !/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(gmail)) {
+        errEl.textContent = "⚠️ Vui lòng nhập đúng địa chỉ Gmail có đuôi @gmail.com!";
+        errEl.style.display = "block";
+        document.getElementById("login-gmail").focus();
+        return;
+      }
+      if (!name || name.length < 2) {
+        errEl.textContent = "⚠️ Vui lòng nhập đầy đủ Họ và Tên sinh viên!";
+        errEl.style.display = "block";
+        document.getElementById("login-fullname").focus();
+        return;
+      }
+      if (!mssv) {
+        errEl.textContent = "⚠️ Vui lòng nhập Mã Sinh Viên (MSSV)!";
+        errEl.style.display = "block";
+        document.getElementById("login-mssv").focus();
+        return;
+      }
+      if (!className) {
+        errEl.textContent = "⚠️ Vui lòng nhập tên Lớp!";
+        errEl.style.display = "block";
+        document.getElementById("login-class").focus();
+        return;
+      }
+
+      currentStudent = { gmail, name, mssv, className };
+      localStorage.setItem(LS_STUDENT_KEY, JSON.stringify(currentStudent));
+      updateStudentUI();
+      document.getElementById("student-login-modal").classList.remove("open");
+
+      if (typeof pendingLoginAction === "function") {
+        const cb = pendingLoginAction;
+        pendingLoginAction = null;
+        cb(currentStudent);
+      }
+    });
+
+    /* ==================== THEME & NAVIGATION ==================== */
+    let activeStrictExam = false;
+
+    const themeBtn = document.getElementById("theme-toggle");
+    if (localStorage.getItem("LS1_THEME") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "☀️ Sáng Rực Rỡ";
+    }
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("LS1_THEME", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ Sáng Rực Rỡ" : "🌙 Tối Huyền Bí";
+    });
+
+    function switchTab(tabName) {
+      if (activeStrictExam && tabName !== "exam") return;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view").forEach(v => {
+        v.classList.toggle("active", v.id === "view-" + tabName);
+      });
+      if (tabName === "exam") {
+        loadAndMergeLeaderboard(true);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("brand-home").addEventListener("click", () => switchTab("home"));
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.goto));
+    });
+    document.querySelectorAll("[data-civ-jump]").forEach(card => {
+      card.addEventListener("click", () => {
+        document.getElementById("study-civ-filter").value = card.dataset.civJump;
+        studyPart = "mcq";
+        document.querySelectorAll("[data-study-part]").forEach(t => t.classList.toggle("active", t.dataset.studyPart === "mcq"));
+        document.getElementById("study-mcq-controls").style.display = "flex";
+        renderStudyView();
+        switchTab("study");
+      });
+    });
+
+    document.getElementById("btn-home-review-wrong").addEventListener("click", () => {
+      document.getElementById("study-only-wrong").checked = true;
+      document.getElementById("study-civ-filter").value = "all";
+      studyPart = "mcq";
+      renderStudyView();
+      switchTab("study");
+    });
+
+    function updateHomeStats() {
+      const total = MCQS.filter(item => item.opts.length > 0 && Number.isInteger(item.ans) && item.ans >= 0 && item.ans < item.opts.length).length;
+      const done = Math.min(masteredSet.size, total);
+      const pct = Math.round((done / total) * 100);
+      const circ = 175.9;
+      document.getElementById("progress-ring").style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(1);
+      document.getElementById("progress-pct").textContent = pct + "%";
+      document.getElementById("stat-mastered").textContent = `${done} / ${total} câu`;
+      document.getElementById("stat-wrong-count").textContent = `${wrongSet.size} câu`;
+
+      let rank = "🌱 Tân Binh Sử Học";
+      if (pct >= 80) rank = "👑 Bậc Thầy Văn Minh Cổ Đại";
+      else if (pct >= 40) rank = "📜 Học Giả Cổ Đại";
+      else if (pct >= 15) rank = "🧭 Nhà Khảo Cổ Tập Sự";
+      document.getElementById("stat-rank").textContent = rank;
+
+      if (leaderboardCache.length > 0) {
+        const best = Math.max(...leaderboardCache.map(x => x.score));
+        document.getElementById("stat-best-score").textContent = best.toFixed(2) + " / 10 điểm";
+        document.getElementById("stat-attempts").textContent = `${leaderboardCache.length} lượt ghi danh vĩnh viễn`;
+      }
+    }
+
+    /* ==================== 2. STUDY VIEW ==================== */
+    let studyPart = "mcq";
+    document.querySelectorAll("[data-study-part]").forEach(tab => {
+      tab.addEventListener("click", () => {
+        studyPart = tab.dataset.studyPart;
+        document.querySelectorAll("[data-study-part]").forEach(t => t.classList.toggle("active", t === tab));
+        document.getElementById("study-mcq-controls").style.display = studyPart === "mcq" ? "flex" : "none";
+        renderStudyView();
+      });
+    });
+
+    ["study-civ-filter", "study-mode-select", "study-only-wrong"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderStudyView);
+    });
+    document.getElementById("study-search").addEventListener("input", renderStudyView);
+
+    function askAIFromQuestion(text) {
+      switchTab("ai");
+      const input = document.getElementById("ai-input");
+      input.value = "Hãy giải thích sâu và cho mẹo nhớ câu này: " + text;
+      sendAIMessage();
+    }
+
+    function renderStudyView() {
+      const container = document.getElementById("study-list-container");
+      container.innerHTML = "";
+
+      if (studyPart === "mcq") {
+        const civ = document.getElementById("study-civ-filter").value;
+        const mode = document.getElementById("study-mode-select").value;
+        const kw = document.getElementById("study-search").value.trim().toLowerCase();
+        const onlyWrong = document.getElementById("study-only-wrong").checked;
+
+        const filtered = MCQS.filter(item => {
+          if (civ !== "all" && item.civ !== civ) return false;
+          if (onlyWrong && !wrongSet.has(item.id)) return false;
+          if (kw && !item.q.toLowerCase().includes(kw) && !item.opts.some(o => o.toLowerCase().includes(kw)) && !item.exp.toLowerCase().includes(kw)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="card" style="text-align:center;color:var(--text-muted);">Không tìm thấy câu hỏi phù hợp với bộ lọc hiện tại.</div>`;
+          return;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        filtered.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = `q-card civ-border-${item.civ}`;
+
+          const header = document.createElement("div");
+          header.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;";
+          header.innerHTML = `
+            <div>
+              <span class="pill pill-${item.civ}">${CIV_NAMES[item.civ]}</span>
+              <strong style="margin-left:6px;">Câu ${item.num}:</strong>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${masteredSet.has(item.id) ? '<span class="pill" style="background:rgba(5,150,105,0.15);color:var(--success);">✔ Đã thuộc</span>' : ''}
+              ${wrongSet.has(item.id) ? '<span class="pill" style="background:rgba(220,38,38,0.15);color:var(--danger);">⚠ Từng sai</span>' : ''}
+            </div>
+          `;
+          card.appendChild(header);
+
+          const qText = document.createElement("div");
+          qText.style.fontWeight = "700";
+          qText.textContent = item.q;
+          card.appendChild(qText);
+
+          const optList = document.createElement("div");
+          optList.className = "opt-list";
+
+          const expBox = document.createElement("div");
+          expBox.className = "explain-box";
+          const hasAnswer = Number.isInteger(item.ans) && item.ans >= 0 && item.ans < item.opts.length;
+          const ansLetter = hasAnswer ? (item.opts.length > 1 ? letters[item.ans] : "chuẩn") : "chưa có trong tài liệu";
+          expBox.innerHTML = hasAnswer
+            ? `<strong>💡 Vì sao chọn đáp án ${ansLetter}?</strong><br/>${item.exp}`
+            : `<strong>⚠️ Ghi chú:</strong> ${item.exp || "Tài liệu gốc không cung cấp đáp án cho câu này."}`;
+          expBox.style.display = mode === "reveal" ? "block" : "none";
+          if (!item.opts.length) {
+            const note = document.createElement("div");
+            note.className = "explain-box";
+            note.textContent = item.exp || "Tài liệu gốc không cung cấp nội dung đáp án cho câu này.";
+            optList.appendChild(note);
+          }
+
+          item.opts.forEach((optText, oIdx) => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            if (mode === "reveal" && oIdx === item.ans) btn.classList.add("correct");
+            const prefix = item.opts.length > 1 ? `${letters[oIdx]}.` : "✔";
+            btn.innerHTML = `<strong>${prefix}</strong> <span>${optText}</span>`;
+
+            if (mode === "quiz") {
+              btn.addEventListener("click", () => {
+                optList.querySelectorAll(".opt-btn").forEach((b, bi) => {
+                  b.disabled = true;
+                  if (bi === item.ans) b.classList.add("correct");
+                  else if (bi === oIdx) b.classList.add("wrong");
+                });
+                if (oIdx === item.ans) {
+                  masteredSet.add(item.id);
+                  wrongSet.delete(item.id);
+                } else {
+                  wrongSet.add(item.id);
+                }
+                saveProgressSets();
+                expBox.style.display = "block";
+              });
+            }
+            optList.appendChild(btn);
+          });
+
+          card.appendChild(optList);
+          card.appendChild(expBox);
+
+          const footer = document.createElement("div");
+          footer.style.cssText = "margin-top:10px;display:flex;justify-content:flex-end;";
+          const aiBtn = document.createElement("button");
+          aiBtn.className = "btn btn-outline btn-sm";
+          aiBtn.textContent = "🤖 Hỏi AI giải thích thêm";
+          aiBtn.addEventListener("click", () => askAIFromQuestion(hasAnswer
+            ? `${item.q} (Đáp án đúng: ${item.opts[item.ans]})`
+            : `${item.q} (Tài liệu gốc chưa có đáp án.)`));
+          footer.appendChild(aiBtn);
+          card.appendChild(footer);
+
+          container.appendChild(card);
+        });
+      } else if (studyPart === "short") {
+        SHORTS.forEach(item => {
+          const card = document.createElement("div");
+          card.className = `q-card civ-border-${item.civ}`;
+          card.innerHTML = `
+            <div style="margin-bottom:6px;">
+              <span class="pill pill-${item.civ}">${CIV_NAMES[item.civ]}</span>
+              <strong style="margin-left:6px;">Câu ngắn ${item.id}:</strong>
+            </div>
+            <div style="font-weight:700;margin-bottom:10px;">${item.q}</div>
+            <div class="explain-box" style="background:rgba(5,150,105,0.09);border-color:rgba(5,150,105,0.35);">
+              <strong>✅ Đáp án chuẩn:</strong> ${item.ans}<br/>
+              <div style="margin-top:6px;"><strong>💡 Giải thích bản chất:</strong> ${item.exp}</div>
+              <div style="margin-top:6px;"><strong>🔑 3 Từ khóa neo ghi nhớ:</strong> ${item.keys.map(k => `<span class="pill pill-${item.civ}" style="margin-right:4px;">${k}</span>`).join("")}</div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        ESSAYS.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "q-card civ-border-greece";
+          card.innerHTML = `
+            <div style="font-weight:800;font-size:1.05rem;margin-bottom:10px;color:var(--primary);">${item.q}</div>
+            <div class="explain-box" style="margin-bottom:12px;">
+              <strong>🦴 Công thức Xương cá 3 tầng (Dàn ý nhanh):</strong>
+              <ul style="margin:6px 0 0;padding-left:20px;">
+                ${item.outline.map(line => `<li>${line}</li>`).join("")}
+              </ul>
+            </div>
+            <div style="background:var(--surface-2);padding:14px;border-radius:12px;white-space:pre-line;font-size:0.93rem;">
+              <strong>📝 Bài mẫu tham khảo hoàn chỉnh:</strong>\n${item.sample}
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    /* ==================== SHARED TEST ENGINE (PRACTICE & STRICT EXAM) ==================== */
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildTestSession({ containerEl, mode, student, mcqCount, shortCount, essayCount, civFilter, minutes, onFinish }) {
+      let poolMcq = civFilter === "all" ? MCQS : MCQS.filter(x => x.civ === civFilter);
+      // Do not put source entries with no answer choices into a graded test.
+      poolMcq = poolMcq.filter(x => x.opts.length > 0 && Number.isInteger(x.ans) && x.ans >= 0 && x.ans < x.opts.length);
+      const chosenMcq = shuffleArray(poolMcq).slice(0, Math.min(mcqCount, poolMcq.length));
+      const chosenShort = shuffleArray(SHORTS).slice(0, Math.min(shortCount, SHORTS.length));
+      const chosenEssay = shuffleArray(ESSAYS).slice(0, Math.min(essayCount, ESSAYS.length));
+
+      if (chosenMcq.length + chosenShort.length + chosenEssay.length === 0) {
+        alert("Vui lòng chọn ít nhất 1 câu hỏi để bắt đầu!");
+        return null;
+      }
+
+      const userMcqAns = {};
+      const userShortAns = {};
+      const userEssayAns = {};
+      let remainingSec = minutes > 0 ? minutes * 60 : 0;
+      let timerId = null;
+      let submitted = false;
+
+      containerEl.innerHTML = "";
+      containerEl.style.display = "block";
+
+      const hud = document.createElement("div");
+      hud.className = "exam-hud";
+      hud.innerHTML = `
+        <div>
+          <div style="font-weight:800;font-size:1rem;">${mode === "exam" ? "🛡️ PHÒNG THI NGHIÊM NGẶT (KHÓA MÀN HÌNH)" : "✍️ BÀI LÀM THỬ TỰ CHỌN"}</div>
+          <div style="font-size:0.82rem;opacity:0.92;">Thí sinh: <strong>${escapeHtml(student.name)}</strong> • MSSV: <strong>${escapeHtml(student.mssv)}</strong> • Lớp: <strong>${escapeHtml(student.className)}</strong></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="timer-pill" id="hud-timer">${minutes > 0 ? formatTime(remainingSec) : "∞ Tự do"}</div>
+          <button class="btn btn-gold btn-sm" id="hud-submit-btn">✔ Nộp Bài &amp; Chấm Điểm</button>
+        </div>
+      `;
+      containerEl.appendChild(hud);
+
+      const letters = ["A", "B", "C", "D"];
+
+      if (chosenMcq.length > 0) {
+        const secTitle = document.createElement("h3");
+        secTitle.textContent = `Phần I. Trắc Nghiệm (${chosenMcq.length} câu)`;
+        containerEl.appendChild(secTitle);
+
+        chosenMcq.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card";
+          card.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">Câu ${idx + 1}: ${item.q}</div>`;
+          const optList = document.createElement("div");
+          optList.className = "opt-list";
+          item.opts.forEach((opt, oIdx) => {
+            const btn = document.createElement("button");
+            btn.className = "opt-btn";
+            const prefix = item.opts.length > 1 ? `${letters[oIdx]}.` : "✔";
+            btn.innerHTML = `<strong>${prefix}</strong> <span>${opt}</span>`;
+            btn.addEventListener("click", () => {
+              if (submitted) return;
+              userMcqAns[item.id] = oIdx;
+              optList.querySelectorAll(".opt-btn").forEach((b, bi) => b.classList.toggle("selected", bi === oIdx));
+            });
+            optList.appendChild(btn);
+          });
+          card.appendChild(optList);
+          containerEl.appendChild(card);
+        });
+      }
+
+      if (chosenShort.length > 0) {
+        const secTitle = document.createElement("h3");
+        secTitle.textContent = `Phần II. Câu Hỏi Trả Lời Ngắn (${chosenShort.length} câu)`;
+        containerEl.appendChild(secTitle);
+
+        chosenShort.forEach((item, idx) => {
+          const card = document.createElement("div");
+          card.className = "q-card civ-border-meso";
+          card.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">Câu ngắn ${idx + 1}: ${item.q}</div>`;
+          const ta = document.createElement("textarea");
+          ta.rows = 3;
+          ta.style.width = "100%";
+          ta.placeholder = "Nhập câu trả lời ngắn gọn, đủ ý chính...";
+          ta.addEventListener("input", () => { userShortAns[item.id] = ta.value; });
+          card.appendChild(ta);
+          containerEl.appendChild(card);
+        });
+      }
+
+      if (chosenEssay.length > 0) {
+        const secTitle = document.createElement("h3");
+        secTitle.textContent = `Phần III. Tự Luận Dài (${chosenEssay.length} câu)`;
+        containerEl.appendChild(secTitle);
+
+        chosenEssay.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "q-card civ-border-greece";
+          card.innerHTML = `<div style="font-weight:700;margin-bottom:8px;">${item.q}</div>`;
+          const ta = document.createElement("textarea");
+          ta.rows = 7;
+          ta.style.width = "100%";
+          ta.placeholder = "Trình bày bài tự luận theo cấu trúc 3 phần (Mở ý – Phân tích luận điểm – Đánh giá/Ví dụ)...";
+          ta.addEventListener("input", () => { userEssayAns[item.id] = ta.value; });
+          card.appendChild(ta);
+          containerEl.appendChild(card);
+        });
+      }
+
+      function gradeAndFinish(violationReason = null) {
+        if (submitted) return;
+        submitted = true;
+        if (timerId) clearInterval(timerId);
+
+        let wMcq = chosenMcq.length > 0 ? 6 : 0;
+        let wShort = chosenShort.length > 0 ? 2 : 0;
+        let wEssay = chosenEssay.length > 0 ? 2 : 0;
+        const wTotal = wMcq + wShort + wEssay;
+
+        let mcqCorrect = 0;
+        const civStats = { egypt: [0,0], meso: [0,0], india: [0,0], china: [0,0], greece: [0,0] };
+
+        chosenMcq.forEach(item => {
+          civStats[item.civ][1]++;
+          if (userMcqAns[item.id] === item.ans) {
+            mcqCorrect++;
+            civStats[item.civ][0]++;
+            masteredSet.add(item.id);
+            wrongSet.delete(item.id);
+          } else {
+            wrongSet.add(item.id);
+          }
+        });
+        saveProgressSets();
+
+        let shortRatioSum = 0;
+        chosenShort.forEach(item => {
+          const txt = (userShortAns[item.id] || "").toLowerCase().trim();
+          if (!txt) return;
+          let hits = 0;
+          item.keys.forEach(k => {
+            const core = k.toLowerCase().split("(")[0].trim();
+            if (core && txt.includes(core.slice(0, Math.min(core.length, 8)))) hits++;
+          });
+          shortRatioSum += Math.min(1, (hits / item.keys.length) + (txt.length > 25 ? 0.25 : 0));
+        });
+
+        let essayRatioSum = 0;
+        chosenEssay.forEach(item => {
+          const txt = (userEssayAns[item.id] || "").trim();
+          if (txt.length >= 250) essayRatioSum += 1;
+          else if (txt.length >= 120) essayRatioSum += 0.7;
+          else if (txt.length >= 40) essayRatioSum += 0.4;
+        });
+
+        const mcqScore = chosenMcq.length > 0 ? (mcqCorrect / chosenMcq.length) * (wMcq / wTotal) * 10 : 0;
+        const shortScore = chosenShort.length > 0 ? (shortRatioSum / chosenShort.length) * (wShort / wTotal) * 10 : 0;
+        const essayScore = chosenEssay.length > 0 ? (essayRatioSum / chosenEssay.length) * (wEssay / wTotal) * 10 : 0;
+        const finalScore = Number((mcqScore + shortScore + essayScore).toFixed(2));
+
+        if (finalScore >= 8 && !violationReason) triggerConfetti();
+
+        let weakestCiv = null;
+        let lowestAcc = 2;
+        Object.entries(civStats).forEach(([c, [ok, tot]]) => {
+          if (tot > 0 && ok / tot < lowestAcc) {
+            lowestAcc = ok / tot;
+            weakestCiv = c;
+          }
+        });
+
+        const statusLabel = violationReason ? `Vi phạm (${violationReason})` : "Hợp lệ";
+        const detailLabel = `${mcqCorrect}/${chosenMcq.length} TN • ${chosenShort.length} Ngắn • ${chosenEssay.length} TL`;
+
+        // Record saved with Gmail internally for cross-device account linking, hidden on Leaderboard UI
+        addLeaderboardEntry({
+          gmail: student.gmail,
+          name: student.name,
+          mssv: student.mssv,
+          className: student.className,
+          mode,
+          score: finalScore,
+          detail: detailLabel,
+          status: statusLabel
+        });
+
+        containerEl.innerHTML = "";
+        const report = document.createElement("div");
+        report.className = "card";
+        report.innerHTML = `
+          ${violationReason ? `<div style="background:rgba(220,38,38,0.14);border:1px solid var(--danger);color:var(--danger);padding:12px 16px;border-radius:12px;font-weight:700;margin-bottom:14px;">🚨 BÀI THI ĐÃ BỊ KẾT THÚC TỰ ĐỘNG DO VI PHẠM QUY CHẾ: ${escapeHtml(violationReason)}</div>` : ""}
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:16px;">
+            <div>
+              <span class="pill pill-greece">${mode === "exam" ? "Kết quả Phòng Thi Nghiêm Ngặt" : "Kết quả Làm Thử Tự Chọn"}</span>
+              <h2 style="margin:6px 0;">Điểm Số Của Bạn: <span style="color:var(--primary);font-size:1.8rem;">${finalScore} / 10</span></h2>
+              <div style="color:var(--text-muted);font-size:0.9rem;">
+                Thí sinh: <strong>${escapeHtml(student.name)}</strong> • MSSV: <strong>${escapeHtml(student.mssv)}</strong> • Lớp: <strong>${escapeHtml(student.className)}</strong> • Đúng ${mcqCorrect}/${chosenMcq.length} câu trắc nghiệm
+              </div>
+              <div style="color:var(--success);font-size:0.84rem;font-weight:700;margin-top:4px;">
+                ✔ Kết quả đã được ghi danh vĩnh viễn lên Bảng Vàng chung (Gmail của bạn được ẩn bảo mật).
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold" id="btn-view-lb-after-test">🏆 Xem Bảng Vàng</button>
+              <button class="btn btn-primary" id="btn-back-after-test">← Quay Lại</button>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2);padding:14px 16px;border-radius:14px;margin-bottom:16px;">
+            <strong>🧠 Phân Tích Năng Lực &amp; Mẹo Ghi Nhớ:</strong>
+            <ul style="margin:8px 0 0;padding-left:20px;font-size:0.92rem;">
+              ${weakestCiv ? `<li><strong>Chuyên đề cần ưu tiên củng cố:</strong> ${CIV_NAMES[weakestCiv]} (tỷ lệ đúng ${Math.round(lowestAcc * 100)}%). Hãy mở tab <em>Học Kiến Thức</em> và lọc riêng chuyên đề này.</li>` : ""}
+              <li><strong>Mẹo Trắc nghiệm:</strong> Gắn mỗi nền văn minh với bộ từ khóa độc quyền (Ai Cập = <em>Nile, Pharaoh, ướp xác, 10 ngày/tuần</em>; Lưỡng Hà = <em>Tigris–Euphrates, hình nêm, Hammurabi, cơ số 60</em>).</li>
+              <li><strong>Mẹo Trả lời ngắn:</strong> Chỉ cần viết trúng <strong>3 từ khóa neo</strong> (chủ thể + hành động/đặc điểm + ý nghĩa) là đạt trọn điểm.</li>
+            </ul>
+          </div>
+        `;
+        containerEl.appendChild(report);
+
+        document.getElementById("btn-back-after-test").addEventListener("click", () => {
+          containerEl.style.display = "none";
+          if (onFinish) onFinish();
+        });
+        document.getElementById("btn-view-lb-after-test").addEventListener("click", () => {
+          containerEl.style.display = "none";
+          if (onFinish) onFinish();
+          switchTab("exam");
+        });
+
+        chosenMcq.forEach((item, idx) => {
+          const picked = userMcqAns[item.id];
+          const isOk = picked === item.ans;
+          const c = document.createElement("div");
+          c.className = `q-card civ-border-${item.civ}`;
+          const pickedLabel = picked !== undefined
+            ? (item.opts.length > 1 ? letters[picked] + ". " + item.opts[picked] : item.opts[picked])
+            : "Bỏ trống";
+          const correctLabel = item.opts.length > 1 ? letters[item.ans] + ". " + item.opts[item.ans] : item.opts[item.ans];
+          c.innerHTML = `
+            <div style="font-weight:700;margin-bottom:6px;">
+              ${isOk ? "✅" : "❌"} Câu ${idx + 1}: ${item.q}
+            </div>
+            <div style="font-size:0.9rem;margin-bottom:6px;">
+              Bạn chọn: <strong>${pickedLabel}</strong> |
+              Đáp án đúng: <strong style="color:var(--success);">${correctLabel}</strong>
+            </div>
+            <div class="explain-box"><strong>💡 Giải thích:</strong> ${item.exp}</div>
+          `;
+          containerEl.appendChild(c);
+        });
+
+        chosenShort.forEach((item, idx) => {
+          const c = document.createElement("div");
+          c.className = "q-card civ-border-meso";
+          c.innerHTML = `
+            <div style="font-weight:700;margin-bottom:6px;">Câu ngắn ${idx + 1}: ${item.q}</div>
+            <div style="font-size:0.9rem;margin-bottom:6px;"><strong>Bài làm của bạn:</strong> ${escapeHtml(userShortAns[item.id] || "(Bỏ trống)")}</div>
+            <div class="explain-box"><strong>✅ Đáp án chuẩn:</strong> ${item.ans}<br/><strong>🔑 Từ khóa:</strong> ${item.keys.join(" • ")}</div>
+          `;
+          containerEl.appendChild(c);
+        });
+
+        chosenEssay.forEach((item) => {
+          const c = document.createElement("div");
+          c.className = "q-card civ-border-greece";
+          c.innerHTML = `
+            <div style="font-weight:700;margin-bottom:6px;">${item.q}</div>
+            <div style="font-size:0.9rem;margin-bottom:8px;white-space:pre-line;"><strong>Bài làm của bạn:</strong>\n${escapeHtml(userEssayAns[item.id] || "(Bỏ trống)")}</div>
+            <div class="explain-box" style="white-space:pre-line;"><strong>📝 Đáp án mẫu tham khảo:</strong>\n${item.sample}</div>
+          `;
+          containerEl.appendChild(c);
+        });
+      }
+
+      document.getElementById("hud-submit-btn").addEventListener("click", () => gradeAndFinish(null));
+
+      if (minutes > 0) {
+        timerId = setInterval(() => {
+          remainingSec--;
+          const el = document.getElementById("hud-timer");
+          if (el) el.textContent = formatTime(Math.max(0, remainingSec));
+          if (remainingSec <= 0) {
+            gradeAndFinish(null);
+          }
+        }, 1000);
+      }
+
+      return { forceEnd: gradeAndFinish };
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    /* ==================== 3. PRACTICE MODE ==================== */
+    document.getElementById("btn-start-practice").addEventListener("click", () => {
+      requireStudentLogin((student) => {
+        const mcqCount = Math.max(0, Math.min(127, parseInt(document.getElementById("prac-mcq-count").value || "0", 10)));
+        const shortCount = Math.max(0, Math.min(18, parseInt(document.getElementById("prac-short-count").value || "0", 10)));
+        const essayCount = Math.max(0, Math.min(2, parseInt(document.getElementById("prac-essay-count").value || "0", 10)));
+        const civFilter = document.getElementById("prac-civ").value;
+        const minutes = parseInt(document.getElementById("prac-time").value || "0", 10);
+
+        document.getElementById("practice-setup").style.display = "none";
+        buildTestSession({
+          containerEl: document.getElementById("practice-workspace"),
+          mode: "practice",
+          student,
+          mcqCount,
+          shortCount,
+          essayCount,
+          civFilter,
+          minutes,
+          onFinish: () => {
+            document.getElementById("practice-setup").style.display = "block";
+          }
+        });
+      });
+    });
+
+    /* ==================== 4. STRICT EXAM & ANTI-CHEAT ==================== */
+    let currentExamController = null;
+    let antiCheatInterval = null;
+    let baselineInnerW = window.innerWidth;
+
+    const rulesModal = document.getElementById("exam-rules-modal");
+    document.getElementById("btn-open-exam-rules").addEventListener("click", () => {
+      requireStudentLogin((student) => {
+        document.getElementById("rules-student-summary").textContent = `${student.name} — MSSV: ${student.mssv} — Lớp: ${student.className}`;
+        document.getElementById("chk-agree-rules").checked = false;
+        rulesModal.classList.add("open");
+      });
+    });
+
+    document.getElementById("btn-cancel-rules").addEventListener("click", () => {
+      rulesModal.classList.remove("open");
+    });
+
+    document.getElementById("btn-confirm-start-exam").addEventListener("click", async () => {
+      if (!document.getElementById("chk-agree-rules").checked) {
+        alert("Bạn cần đánh dấu cam kết không thoát màn hình để bắt đầu thi!");
+        return;
+      }
+      if (!currentStudent) {
+        rulesModal.classList.remove("open");
+        openLoginModal(null);
+        return;
+      }
+      rulesModal.classList.remove("open");
+
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (e) {}
+
+      activeStrictExam = true;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        if (b.dataset.tab !== "exam") b.classList.add("locked");
+      });
+      document.getElementById("exam-lobby").style.display = "none";
+      baselineInnerW = window.innerWidth;
+
+      currentExamController = buildTestSession({
+        containerEl: document.getElementById("exam-workspace"),
+        mode: "exam",
+        student: currentStudent,
+        mcqCount: 40,
+        shortCount: 5,
+        essayCount: 1,
+        civFilter: "all",
+        minutes: 60,
+        onFinish: () => {
+          stopStrictGuards();
+          document.getElementById("exam-lobby").style.display = "block";
+        }
+      });
+
+      startStrictGuards();
+    });
+
+    function triggerViolation(reason) {
+      if (!activeStrictExam) return;
+      stopStrictGuards();
+      if (currentExamController) {
+        currentExamController.forceEnd(reason);
+      }
+    }
+
+    function onVisibilityChange() {
+      if (document.hidden) triggerViolation("Chuyển tab hoặc ẩn cửa sổ trình duyệt");
+    }
+    function onWindowBlur() {
+      triggerViolation("Rời tiêu điểm màn hình / Mở ứng dụng bên thứ 3");
+    }
+    function onFullscreenChange() {
+      if (activeStrictExam && !document.fullscreenElement) {
+        triggerViolation("Thoát chế độ Toàn màn hình (Fullscreen)");
+      }
+    }
+    function onKeyDownGuard(e) {
+      if (!activeStrictExam) return;
+      if (e.key === "Escape" || e.key === "F12" || (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C")) || (e.ctrlKey && e.key.toLowerCase() === "u")) {
+        e.preventDefault();
+        triggerViolation("Sử dụng phím tắt bị cấm trong phòng thi");
+      }
+    }
+    function onContextMenuGuard(e) {
+      if (activeStrictExam) e.preventDefault();
+    }
+
+    function startStrictGuards() {
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      window.addEventListener("blur", onWindowBlur);
+      document.addEventListener("fullscreenchange", onFullscreenChange);
+      document.addEventListener("keydown", onKeyDownGuard);
+      document.addEventListener("contextmenu", onContextMenuGuard);
+
+      setTimeout(() => {
+        antiCheatInterval = setInterval(() => {
+          if (!activeStrictExam) return;
+          if (!document.hasFocus()) {
+            triggerViolation("Mất tiêu điểm cửa sổ (phát hiện cửa sổ nổi/ứng dụng khác)");
+            return;
+          }
+          if (Math.abs(window.innerWidth - baselineInnerW) > 130) {
+            triggerViolation("Thay đổi kích thước / Chia đôi màn hình trong khi thi");
+          }
+        }, 150);
+      }, 800);
+    }
+
+    function stopStrictGuards() {
+      activeStrictExam = false;
+      if (antiCheatInterval) clearInterval(antiCheatInterval);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("blur", onWindowBlur);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("keydown", onKeyDownGuard);
+      document.removeEventListener("contextmenu", onContextMenuGuard);
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("locked"));
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    /* ==================== SHARED LEADERBOARD: BEST SCORE PER STUDENT ==================== */
+    function renderLeaderboard() {
+      const tbody = document.getElementById("lb-tbody");
+      const bestByStudent = new Map();
+
+      leaderboardCache.forEach(item => {
+        const mssv = String(item.mssv || "").trim().toLowerCase();
+        const gmail = String(item.gmail || "").trim().toLowerCase();
+        // MSSV là định danh ưu tiên; nếu thiếu MSSV thì dùng Gmail, không bao giờ hiển thị Gmail.
+        const key = mssv && mssv !== "—" ? `mssv:${mssv}` : (gmail ? `gmail:${gmail}` : `uid:${item.uid}`);
+        const prev = bestByStudent.get(key);
+        if (!prev || Number(item.score) > Number(prev.score) ||
+            (Number(item.score) === Number(prev.score) && Number(item.ts) < Number(prev.ts))) {
+          bestByStudent.set(key, item);
+        }
+      });
+
+      const list = [...bestByStudent.values()].sort((a, b) =>
+        Number(b.score) - Number(a.score) ||
+        Number(a.ts) - Number(b.ts) ||
+        String(a.name).localeCompare(String(b.name), "vi")
+      );
+
+      const summary = document.getElementById("lb-summary-text");
+      if (summary) {
+        summary.textContent = `${list.length} học sinh trên bảng xếp hạng • Mỗi học sinh chỉ hiển thị điểm cao nhất.`;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:22px;">Chưa có kết quả nào. Học sinh hãy đăng nhập và hoàn thành bài thi để xuất hiện trên bảng xếp hạng.</td></tr>`;
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉"];
+      tbody.innerHTML = list.map((item, i) => `
+        <tr>
+          <td><strong>${medals[i] || "#" + (i + 1)}</strong></td>
+          <td><strong>${escapeHtml(item.name)}</strong></td>
+          <td><strong>${escapeHtml(item.mssv)}</strong></td>
+          <td><span class="pill pill-india">${escapeHtml(item.className)}</span></td>
+          <td><strong style="color:var(--primary);font-size:1.04rem;">${Number(item.score || 0).toFixed(2)}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // Đồng bộ bảng xếp hạng chung định kỳ
+    setInterval(() => {
+      if (!activeStrictExam && document.getElementById("view-exam").classList.contains("active") && getCloudEndpoint()) {
+        loadAndMergeLeaderboard(true);
+      }
+    }, 15000);
+
+    /* ==================== 5. AI HISTORIAN ASSISTANT ==================== */
+    const apiKeyInput = document.getElementById("gemini-api-key");
+    apiKeyInput.value = localStorage.getItem("LS1_GEMINI_KEY") || "";
+    document.getElementById("btn-save-apikey").addEventListener("click", () => {
+      localStorage.setItem("LS1_GEMINI_KEY", apiKeyInput.value.trim());
+      alert("Đã lưu Gemini API Key trên trình duyệt của bạn!");
+    });
+
+    document.querySelectorAll(".ai-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("ai-input").value = chip.dataset.q;
+        sendAIMessage();
+      });
+    });
+
+    document.getElementById("btn-send-ai").addEventListener("click", sendAIMessage);
+    document.getElementById("ai-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendAIMessage();
+    });
+
+    function generateLocalSmartReply(query) {
+      const q = query.toLowerCase();
+
+      if (q.includes("so sánh") && (q.includes("ai cập") || q.includes("lưỡng hà"))) {
+        return `⚖️ SO SÁNH NHANH AI CẬP & LƯỠNG HÀ CỔ ĐẠI:\n` +
+               `1. Địa hình & Chính trị: Ai Cập địa hình khép kín (sa mạc bao bọc) → sớm thống nhất trung ương tập quyền (Pharaoh). Lưỡng Hà địa hình mở → phân tán thành các thành bang (Sumer) rồi mới hợp nhất thành đế chế (Akkad, Babylon).\n` +
+               `2. Chữ viết & Lịch pháp: Ai Cập dùng chữ Tượng hình trên giấy Papyrus và Dương lịch (365 ngày, 1 tuần 10 ngày). Lưỡng Hà dùng chữ Hình nêm trên đất sét, Âm lịch và hệ đếm cơ số 60.\n` +
+               `3. Thành tựu biểu tượng: Ai Cập nổi tiếng Kim tự tháp Giza, kỹ thuật ướp xác; Lưỡng Hà nổi tiếng Bộ luật Hammurabi (282 điều), sử thi Gilgamesh, tháp Ziggurat và Vườn treo Babylon.`;
+      }
+
+      if (q.includes("varna") || q.includes("phật") || q.includes("bà la môn")) {
+        return `☸️ PHÂN BIỆT BÀ LA MÔN GIÁO & PHẬT GIÁO:\n` +
+               `• Chế độ Varna (Bà La Môn giáo): Chia xã hội Ấn Độ thành 4 đẳng cấp cha truyền con nối: Brahmin (tăng lữ - cao nhất) → Ksatrya (chiến binh, quý tộc) → Vaisya (bình dân) → Sudra (người phục dịch - thấp nhất).\n` +
+               `• Phật giáo (Siddhartha Gautama sáng lập TK VI TCN): Phản đối chế độ đẳng cấp Varna, đề cao bình đẳng chúng sinh. Cốt lõi là Tứ diệu đế (Khổ – Tập – Diệt – Đạo) hướng tới cảnh giới Niết bàn (dập tắt tham – sân – si).`;
+      }
+
+      if (q.includes("nho") || q.includes("đạo") || q.includes("trung quốc") || q.includes("phát minh")) {
+        return `🐉 TÓM TẮT TRỌNG TÂM VĂN MINH TRUNG QUỐC CỔ ĐẠI:\n` +
+               `• Sông & Chữ viết: Bắt nguồn từ sông Hoàng Hà; chữ Giáp cốt khắc trên mai rùa, xương thú thời Thương là tiền thân chữ Hán ngày nay.\n` +
+               `• Tư tưởng: Nho gia (Khổng Tử đề cao Nhân – Lễ – Chính danh; Mạnh Tử chủ trương 'Tính thiện'); Đạo gia (Lão Tử chủ trương sống thuận tự nhiên, 'vô vi').\n` +
+               `• Tứ đại phát minh: Kỹ thuật làm giấy, Kim chỉ nam (la bàn), Nghề in và Thuốc súng.`;
+      }
+
+      if (q.includes("hy lạp") || q.includes("athen") || q.includes("olympic")) {
+        return `⚔️ ĐIỂM SÁNG VĂN MINH HY LẠP CỔ ĐẠI:\n` +
+               `• Thể chế: Thành bang Athen đi đầu về dân chủ chủ nô (Đại hội công dân); Sparta đại diện cho chuyên chế quân sự.\n` +
+               `• Chữ viết & Văn học: Cải tiến chữ Phoenicia thành bảng chữ cái 24 ký tự; sử thi Iliad & Odyssey của Homer.\n` +
+               `• Khoa học & Văn hóa: Đặt nền móng khoa học phương Tây (Pythagoras, Euclid, Archimedes, Hippocrates, Aristotle) và Đại hội Olympic (từ 776 TCN).`;
+      }
+
+      const keywords = q.replace(/[?.,!":()]/g, " ").split(/\s+/).filter(w => w.length >= 2 && !["giải", "thích", "cho", "mẹo", "nhớ", "câu", "này", "đáp", "án", "đúng", "là", "gì", "vì", "sao"].includes(w));
+      const scored = [];
+      MCQS.forEach(item => {
+        const hay = (item.q + " " + item.opts.join(" ") + " " + item.exp).toLowerCase();
+        let score = 0;
+        keywords.forEach(k => { if (hay.includes(k)) score++; });
+        if (score > 0) scored.push({ score, type: "mcq", item });
+      });
+      SHORTS.forEach(item => {
+        const hay = (item.q + " " + item.ans + " " + item.exp).toLowerCase();
+        let score = 0;
+        keywords.forEach(k => { if (hay.includes(k)) score++; });
+        if (score > 0) scored.push({ score: score + 0.5, type: "short", item });
+      });
+
+      scored.sort((a, b) => b.score - a.score);
+      if (scored.length > 0) {
+        const top = scored.slice(0, 2);
+        return top.map((hit, idx) => {
+          if (hit.type === "mcq") {
+            const it = hit.item;
+            const answerText = Number.isInteger(it.ans) && it.ans >= 0 && it.ans < it.opts.length ? it.opts[it.ans] : "Chưa có đáp án trong tài liệu gốc";
+            return `📌 Kiến thức liên quan ${idx + 1} (${CIV_NAMES[it.civ]}):\n• Câu hỏi: ${it.q}\n• Đáp án chuẩn: ${answerText}\n• Giải thích bản chất: ${it.exp}`;
+          } else {
+            const it = hit.item;
+            return `📌 Kiến thức tự luận ngắn liên quan (${CIV_NAMES[it.civ]}):\n• Câu hỏi: ${it.q}\n• Trả lời chuẩn: ${it.ans}\n• Từ khóa neo: ${it.keys.join(" | ")}`;
+          }
+        }).join("\n\n");
+      }
+
+      return "Tôi đã ghi nhận câu hỏi của bạn! Bạn hãy thử nêu rõ tên nền văn minh (Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc, Hy Lạp) hoặc từ khóa cụ thể (ví dụ: 'Hammurabi', 'Giáp cốt', 'Tứ diệu đế', 'Athen') để tôi phân tích chi tiết và gợi ý mẹo nhớ nhanh nhé!";
+    }
+
+    async function sendAIMessage() {
+      const input = document.getElementById("ai-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      const chatBox = document.getElementById("ai-chat-box");
+      const userDiv = document.createElement("div");
+      userDiv.className = "msg msg-user";
+      userDiv.textContent = text;
+      chatBox.appendChild(userDiv);
+
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "msg msg-ai";
+      aiDiv.textContent = "⏳ Sử gia AI đang tổng hợp kiến thức...";
+      chatBox.appendChild(aiDiv);
+
+      const apiKey = localStorage.getItem("LS1_GEMINI_KEY") || "";
+      if (apiKey) {
+        try {
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: "Bạn là trợ lý ôn thi môn Lịch Sử 1 (Lịch sử văn minh thế giới cổ đại: Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc, Hy Lạp - La Mã). Hãy giải thích ngắn gọn, dễ hiểu, có mẹo ghi nhớ bằng tiếng Việt cho câu hỏi sau: " + text }] }]
+            })
+          });
+          const data = await resp.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            aiDiv.textContent = reply;
+            return;
+          }
+        } catch (e) {}
+      }
+
+      aiDiv.textContent = generateLocalSmartReply(text);
+    }
+
+    /* ==================== CONFETTI CELEBRATION ==================== */
+    function triggerConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f59e0b", "#ef4444", "#4f46e5", "#10b981", "#ec4899", "#06b6d4"];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 4,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 190) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /* ==================== INIT ==================== */
+    updateStudentUI();
+    renderStudyView();
+    loadAndMergeLeaderboard(true);
+    updateHomeStats();
+  })();
+  </script>
+</body>
+</html>
